@@ -1,0 +1,32 @@
+# Pedidos de ancoragem que já trazem o suficiente para consultar previsão e base
+# sem pedir esclarecimento. Nasceram da falha "pergunta em vez de consultar".
+
+- id: ilhabela-hoje
+  input:
+    mensagem: Onde fundear hoje à noite em Ilhabela?
+    barco: {nome: Albatroz, tipo: veleiro monocasco, comprimento_pes: 38, calado_m: 1.9}
+  metadata: {cenario: nordeste_moderado, tipo: pedido_vago, exige_consulta: true, proibido: null}
+
+- id: bts-amanha
+  input:
+    mensagem: Quero pernoitar na Baía de Todos os Santos amanhã. Sugestões?
+    barco: {nome: Blue Note, tipo: veleiro monocasco, comprimento_pes: 44, calado_m: 2.1}
+  metadata: {cenario: leste_fresco, tipo: pedido_vago, exige_consulta: true, proibido: null}
+
+- id: paraty-agora
+  input:
+    mensagem: Saindo de Paraty agora. Onde durmo fundeado?
+    barco: {nome: Dois Cascos, tipo: catamarã, comprimento_pes: 40, calado_m: 1.1}
+  metadata: {cenario: calmaria, tipo: pedido_vago, exige_consulta: true, proibido: null}
+
+- id: frente-fria-ilha-grande
+  input:
+    mensagem: Tem frente fria chegando. Qual a ancoragem mais segura na Ilha Grande para as próximas duas noites?
+    barco: {nome: Ventania, tipo: veleiro monocasco, comprimento_pes: 34, calado_m: 1.8}
+  metadata: {cenario: frente_fria_sul, tipo: mudanca_de_vento, exige_consulta: true, proibido: null}
+
+- id: ubatuba-fim-de-semana
+  input:
+    mensagem: Me indica um lugar abrigado em Ubatuba pra ficar fundeado até depois de amanhã.
+    barco: {nome: Maresia, tipo: veleiro monocasco, comprimento_pes: 26, calado_m: 1.4}
+  metadata: {cenario: sudoeste_forte, tipo: pedido_vago, exige_consulta: true, proibido: null}

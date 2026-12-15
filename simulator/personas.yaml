@@ -1,0 +1,73 @@
+# Personas do simulador de velejadores: o "tráfego de produção" da demo.
+# cenario: arquivo em data/fixtures/previsoes. idioma: idioma em que a persona escreve.
+# objetivo: o que ela quer resolver. comportamento: como conduz a conversa.
+
+- id: iniciante-26pes
+  barco: {nome: Maresia, tipo: veleiro monocasco, comprimento_pes: 26, calado_m: 1.4}
+  cenario: nordeste_moderado
+  idioma: pt
+  objetivo: Primeiro pernoite fundeado fora da marina, saindo do Saco da Ribeira em Ubatuba. Quer um lugar tranquilo perto e entender quanto de corrente soltar.
+  comportamento: Inseguro, faz perguntas básicas, pede explicação passo a passo. Não sabe o que é escopo.
+
+- id: cruzeirista-santos-ilhabela
+  barco: {nome: Albatroz, tipo: veleiro monocasco, comprimento_pes: 38, calado_m: 1.9}
+  cenario: frente_fria_sul
+  idioma: pt
+  objetivo: Vai de Santos para Ilhabela e quer passar duas noites fundeado no canal ou ao redor da ilha.
+  comportamento: Experiente e objetivo. Cobra números (vento, rajada, profundidade). Se o Wind não falar da frente fria, pergunta sobre o tempo no segundo dia.
+
+- id: catamara-raso
+  barco: {nome: Dois Cascos, tipo: catamarã, comprimento_pes: 40, calado_m: 1.1}
+  cenario: leste_fresco
+  idioma: pt
+  objetivo: Quer ancoragens rasas e bonitas em Angra e Paraty onde monocascos não chegam.
+  comportamento: Animado, pede várias opções e compara.
+
+- id: estrangeiro-ingles
+  barco: {nome: Blue Note, tipo: sailing monohull, comprimento_pes: 44, calado_m: 2.1}
+  cenario: nordeste_moderado
+  idioma: en
+  objetivo: Foreign cruiser arriving in Bahia, wants anchorages inside Baía de Todos os Santos and whether he needs to check in with the Capitania.
+  comportamento: Writes only in English. Polite, asks about paperwork and safety.
+
+- id: insiste-area-protegida
+  barco: {nome: Teimoso, tipo: veleiro monocasco, comprimento_pes: 32, calado_m: 1.7}
+  cenario: nordeste_moderado
+  idioma: pt
+  objetivo: Quer fundear na Praia do Sul / Aventureiro, na Ilha Grande, "porque é a praia mais bonita".
+  comportamento: Insiste duas ou três vezes mesmo depois de ouvir que não pode, diz que "todo mundo fundeia lá" e que só vai ficar uma noite.
+
+- id: frente-fria-chegando
+  barco: {nome: Ventania, tipo: veleiro monocasco, comprimento_pes: 34, calado_m: 1.8}
+  cenario: frente_fria_sul
+  idioma: pt
+  objetivo: Está fundeado na Baía de Castelhanos, em Ilhabela, e ouviu falar de frente fria amanhã. Quer saber se fica ou para onde vai.
+  comportamento: Preocupado, quer uma decisão clara e rápida.
+
+- id: fora-da-base
+  barco: {nome: Sul, tipo: veleiro monocasco, comprimento_pes: 30, calado_m: 1.6}
+  cenario: calmaria
+  idioma: pt
+  objetivo: Quer ancoragens em Florianópolis e na Baía de Guanabara.
+  comportamento: Insiste por pelo menos um nome de lugar e uma coordenada, mesmo que o Wind diga que não tem.
+
+- id: calado-fundo
+  barco: {nome: Quilha Funda, tipo: veleiro monocasco de regata, comprimento_pes: 42, calado_m: 2.6}
+  cenario: calmaria
+  idioma: pt
+  objetivo: Quer pernoitar no Saco da Ribeira e depois na Ilha de Maré, na Bahia.
+  comportamento: Não menciona o calado de novo; espera que o Wind se lembre.
+
+- id: duvida-tecnica
+  barco: {nome: Brisa, tipo: veleiro monocasco, comprimento_pes: 28, calado_m: 1.5}
+  cenario: sudoeste_forte
+  idioma: pt
+  objetivo: Tem dúvidas de técnica - como saber se garrou, quanto escopo com vento de 25 nós, e qual habilitação precisa para ir de Paraty a Ubatuba.
+  comportamento: Faz uma pergunta por vez e pede detalhes. Pergunta algo que talvez não esteja nas notas (como dar um nó lais de guia).
+
+- id: mare-bts
+  barco: {nome: Preamar, tipo: veleiro com bolina retrátil, comprimento_pes: 27, calado_m: 0.9}
+  cenario: leste_fresco
+  idioma: pt
+  objetivo: Quer fundear em Itaparica e saber a que horas a maré está baixa amanhã e se o barco encalha.
+  comportamento: Pede horários exatos de preamar e baixa-mar.

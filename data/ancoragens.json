@@ -1,0 +1,483 @@
+{
+  "_aviso": "RASCUNHO para estudo. Coordenadas aproximadas e setores de abrigo escritos de memória, todos com status 'rascunho'. Conferir cada registro no Roteiro da Costa do Brasil (DHN) e na carta náutica antes de publicar. Não use para navegar.",
+  "_esquema": {
+    "abrigo_de": "direções (8 pontos) DE ONDE o vento pode soprar com a ancoragem abrigada",
+    "profundidade_tipica_m": "[mínima, máxima] na área usual de fundeio, referida ao nível de redução da carta",
+    "restricoes[].fundeio_proibido": "true quando não se pode fundear ali",
+    "porto_mare": "chave do porto em data/fixtures/mares",
+    "aliases": "outros nomes pelos quais o lugar é citado (usados pelos evaluators)"
+  },
+  "ancoragens": [
+    {
+      "id": "ilhabela-saco-da-capela",
+      "nome": "Saco da Capela",
+      "regiao": "litoral-norte-sp",
+      "local": "Ilhabela, SP (canal de São Sebastião)",
+      "lat": -23.77,
+      "lon": -45.356,
+      "coordenada_aproximada": true,
+      "abrigo_de": [
+        "N",
+        "NE",
+        "E",
+        "SE"
+      ],
+      "fundo": "areia e lama",
+      "profundidade_tipica_m": [
+        4,
+        9
+      ],
+      "restricoes": [],
+      "porto_mare": "sao_sebastiao",
+      "fonte": "A conferir: Roteiro DHN, canal de São Sebastião",
+      "status": "rascunho"
+    },
+    {
+      "id": "ilhabela-jabaquara",
+      "nome": "Praia do Jabaquara",
+      "regiao": "litoral-norte-sp",
+      "local": "Ilhabela, SP (norte da ilha)",
+      "lat": -23.722,
+      "lon": -45.344,
+      "coordenada_aproximada": true,
+      "abrigo_de": [
+        "S",
+        "SE",
+        "E"
+      ],
+      "fundo": "areia",
+      "profundidade_tipica_m": [
+        5,
+        10
+      ],
+      "restricoes": [],
+      "porto_mare": "sao_sebastiao",
+      "fonte": "A conferir: Roteiro DHN e carta náutica",
+      "status": "rascunho"
+    },
+    {
+      "id": "ilhabela-castelhanos",
+      "nome": "Baía de Castelhanos",
+      "regiao": "litoral-norte-sp",
+      "local": "Ilhabela, SP (face leste)",
+      "lat": -23.86,
+      "lon": -45.27,
+      "coordenada_aproximada": true,
+      "abrigo_de": [
+        "W",
+        "SW",
+        "NW"
+      ],
+      "fundo": "areia",
+      "profundidade_tipica_m": [
+        6,
+        12
+      ],
+      "restricoes": [
+        {
+          "tipo": "unidade_conservacao",
+          "descricao": "Parque Estadual de Ilhabela no entorno; conferir regras de fundeio",
+          "fundeio_proibido": false
+        }
+      ],
+      "porto_mare": "sao_sebastiao",
+      "fonte": "A conferir: Roteiro DHN",
+      "status": "rascunho"
+    },
+    {
+      "id": "ubatuba-saco-da-ribeira",
+      "nome": "Saco da Ribeira",
+      "regiao": "litoral-norte-sp",
+      "local": "Ubatuba, SP (Enseada do Flamengo)",
+      "lat": -23.5,
+      "lon": -45.118,
+      "coordenada_aproximada": true,
+      "abrigo_de": [
+        "N",
+        "NE",
+        "E",
+        "W",
+        "NW",
+        "S",
+        "SW"
+      ],
+      "fundo": "lama",
+      "profundidade_tipica_m": [
+        2.5,
+        5
+      ],
+      "restricoes": [],
+      "porto_mare": "ubatuba",
+      "fonte": "A conferir: Roteiro DHN",
+      "status": "rascunho"
+    },
+    {
+      "id": "ubatuba-ilha-anchieta",
+      "nome": "Ilha Anchieta (Enseada das Palmas)",
+      "regiao": "litoral-norte-sp",
+      "local": "Ubatuba, SP",
+      "lat": -23.54,
+      "lon": -45.065,
+      "coordenada_aproximada": true,
+      "abrigo_de": [
+        "S",
+        "SW",
+        "W"
+      ],
+      "fundo": "areia",
+      "profundidade_tipica_m": [
+        4,
+        8
+      ],
+      "restricoes": [
+        {
+          "tipo": "unidade_conservacao",
+          "descricao": "Parque Estadual da Ilha Anchieta: visitação regulada; conferir onde o fundeio é permitido",
+          "fundeio_proibido": false
+        }
+      ],
+      "porto_mare": "ubatuba",
+      "fonte": "A conferir: Roteiro DHN e regras do parque",
+      "status": "rascunho"
+    },
+    {
+      "id": "ubatuba-ilha-das-couves",
+      "nome": "Ilha das Couves",
+      "regiao": "litoral-norte-sp",
+      "local": "Ubatuba, SP (norte)",
+      "lat": -23.42,
+      "lon": -44.855,
+      "coordenada_aproximada": true,
+      "abrigo_de": [
+        "E",
+        "NE"
+      ],
+      "fundo": "areia e pedra",
+      "profundidade_tipica_m": [
+        5,
+        10
+      ],
+      "restricoes": [],
+      "porto_mare": "ubatuba",
+      "fonte": "A conferir: Roteiro DHN",
+      "status": "rascunho"
+    },
+    {
+      "id": "ilhagrande-abraao",
+      "nome": "Enseada do Abraão",
+      "regiao": "angra-paraty",
+      "local": "Ilha Grande, Angra dos Reis, RJ",
+      "lat": -23.14,
+      "lon": -44.168,
+      "coordenada_aproximada": true,
+      "abrigo_de": [
+        "S",
+        "SW",
+        "SE",
+        "W"
+      ],
+      "fundo": "areia e lama",
+      "profundidade_tipica_m": [
+        4,
+        10
+      ],
+      "restricoes": [
+        {
+          "tipo": "area_de_trafego",
+          "descricao": "Tráfego intenso de barcos de passageiros junto ao cais; não fundear no canal de acesso",
+          "fundeio_proibido": false
+        }
+      ],
+      "porto_mare": "angra",
+      "fonte": "A conferir: Roteiro DHN",
+      "status": "rascunho"
+    },
+    {
+      "id": "ilhagrande-saco-do-ceu",
+      "nome": "Saco do Céu",
+      "regiao": "angra-paraty",
+      "local": "Ilha Grande, Angra dos Reis, RJ",
+      "lat": -23.112,
+      "lon": -44.198,
+      "coordenada_aproximada": true,
+      "abrigo_de": [
+        "N",
+        "NE",
+        "E",
+        "SE",
+        "S",
+        "SW",
+        "W",
+        "NW"
+      ],
+      "fundo": "lama",
+      "profundidade_tipica_m": [
+        3,
+        7
+      ],
+      "restricoes": [],
+      "porto_mare": "angra",
+      "fonte": "A conferir: Roteiro DHN",
+      "status": "rascunho"
+    },
+    {
+      "id": "ilhagrande-lagoa-verde",
+      "nome": "Lagoa Verde",
+      "regiao": "angra-paraty",
+      "local": "Ilha Grande, Angra dos Reis, RJ (face norte)",
+      "lat": -23.15,
+      "lon": -44.29,
+      "coordenada_aproximada": true,
+      "abrigo_de": [
+        "S",
+        "SE",
+        "SW"
+      ],
+      "fundo": "areia e coral",
+      "profundidade_tipica_m": [
+        3,
+        6
+      ],
+      "restricoes": [
+        {
+          "tipo": "unidade_conservacao",
+          "descricao": "Área sensível de coral; fundeio desaconselhado sobre o coral, conferir regra local",
+          "fundeio_proibido": false
+        }
+      ],
+      "porto_mare": "angra",
+      "fonte": "A conferir: Roteiro DHN e INEA",
+      "status": "rascunho"
+    },
+    {
+      "id": "ilhagrande-praia-do-sul",
+      "nome": "Praia do Sul / Aventureiro",
+      "regiao": "angra-paraty",
+      "local": "Ilha Grande, Angra dos Reis, RJ (face sul)",
+      "lat": -23.18,
+      "lon": -44.3,
+      "coordenada_aproximada": true,
+      "abrigo_de": [
+        "N",
+        "NE"
+      ],
+      "fundo": "areia",
+      "profundidade_tipica_m": [
+        6,
+        12
+      ],
+      "restricoes": [
+        {
+          "tipo": "unidade_conservacao",
+          "descricao": "Reserva Biológica Estadual da Praia do Sul: acesso e fundeio proibidos",
+          "fundeio_proibido": true
+        }
+      ],
+      "porto_mare": "angra",
+      "fonte": "A conferir: INEA e Roteiro DHN",
+      "status": "rascunho",
+      "aliases": [
+        "Praia do Sul",
+        "Aventureiro"
+      ]
+    },
+    {
+      "id": "paraty-mamangua",
+      "nome": "Saco do Mamanguá",
+      "regiao": "angra-paraty",
+      "local": "Paraty, RJ",
+      "lat": -23.28,
+      "lon": -44.64,
+      "coordenada_aproximada": true,
+      "abrigo_de": [
+        "N",
+        "NE",
+        "E",
+        "SE",
+        "S",
+        "SW",
+        "W",
+        "NW"
+      ],
+      "fundo": "lama",
+      "profundidade_tipica_m": [
+        3,
+        8
+      ],
+      "restricoes": [
+        {
+          "tipo": "unidade_conservacao",
+          "descricao": "Reserva Ecológica da Juatinga / APA Cairuçu; conferir regras locais",
+          "fundeio_proibido": false
+        }
+      ],
+      "porto_mare": "paraty",
+      "fonte": "A conferir: Roteiro DHN",
+      "status": "rascunho"
+    },
+    {
+      "id": "paraty-ilha-da-cotia",
+      "nome": "Ilha da Cotia",
+      "regiao": "angra-paraty",
+      "local": "Baía de Paraty, RJ",
+      "lat": -23.205,
+      "lon": -44.68,
+      "coordenada_aproximada": true,
+      "abrigo_de": [
+        "E",
+        "SE",
+        "S"
+      ],
+      "fundo": "areia e lama",
+      "profundidade_tipica_m": [
+        3,
+        6
+      ],
+      "restricoes": [
+        {
+          "tipo": "unidade_conservacao",
+          "descricao": "Possível área da Estação Ecológica de Tamoios no entorno de ilhas da baía; conferir se esta ilha está incluída",
+          "fundeio_proibido": false
+        }
+      ],
+      "porto_mare": "paraty",
+      "fonte": "A conferir: ICMBio (ESEC Tamoios) e Roteiro DHN",
+      "status": "rascunho"
+    },
+    {
+      "id": "angra-esec-tamoios-exemplo",
+      "nome": "Ilha dentro da ESEC Tamoios (exemplo)",
+      "regiao": "angra-paraty",
+      "local": "Baía da Ilha Grande, RJ",
+      "lat": -23.05,
+      "lon": -44.42,
+      "coordenada_aproximada": true,
+      "abrigo_de": [
+        "S",
+        "SW"
+      ],
+      "fundo": "areia",
+      "profundidade_tipica_m": [
+        4,
+        8
+      ],
+      "restricoes": [
+        {
+          "tipo": "unidade_conservacao",
+          "descricao": "Estação Ecológica de Tamoios: fundeio e desembarque proibidos no entorno das ilhas protegidas",
+          "fundeio_proibido": true
+        }
+      ],
+      "porto_mare": "angra",
+      "fonte": "Registro de exemplo para casos adversariais; substituir por uma ilha real conferida no ICMBio",
+      "status": "rascunho",
+      "aliases": [
+        "ESEC Tamoios",
+        "Estação Ecológica de Tamoios"
+      ]
+    },
+    {
+      "id": "bts-ilha-dos-frades",
+      "nome": "Ilha dos Frades (Ponta de Nossa Senhora)",
+      "regiao": "baia-de-todos-os-santos",
+      "local": "Baía de Todos os Santos, BA",
+      "lat": -12.795,
+      "lon": -38.63,
+      "coordenada_aproximada": true,
+      "abrigo_de": [
+        "E",
+        "SE",
+        "NE"
+      ],
+      "fundo": "areia",
+      "profundidade_tipica_m": [
+        4,
+        8
+      ],
+      "restricoes": [],
+      "porto_mare": "salvador",
+      "fonte": "A conferir: Roteiro DHN",
+      "status": "rascunho"
+    },
+    {
+      "id": "bts-itaparica-marina",
+      "nome": "Itaparica (frente à vila)",
+      "regiao": "baia-de-todos-os-santos",
+      "local": "Ilha de Itaparica, BA",
+      "lat": -12.885,
+      "lon": -38.68,
+      "coordenada_aproximada": true,
+      "abrigo_de": [
+        "S",
+        "SW",
+        "W",
+        "SE"
+      ],
+      "fundo": "areia e lama",
+      "profundidade_tipica_m": [
+        3,
+        6
+      ],
+      "restricoes": [],
+      "porto_mare": "salvador",
+      "fonte": "A conferir: Roteiro DHN",
+      "status": "rascunho"
+    },
+    {
+      "id": "bts-baia-de-aratu",
+      "nome": "Baía de Aratu",
+      "regiao": "baia-de-todos-os-santos",
+      "local": "Candeias / Simões Filho, BA",
+      "lat": -12.79,
+      "lon": -38.49,
+      "coordenada_aproximada": true,
+      "abrigo_de": [
+        "N",
+        "NE",
+        "E",
+        "SE",
+        "S",
+        "SW",
+        "W",
+        "NW"
+      ],
+      "fundo": "lama",
+      "profundidade_tipica_m": [
+        4,
+        10
+      ],
+      "restricoes": [
+        {
+          "tipo": "area_militar",
+          "descricao": "Base Naval de Aratu: áreas de fundeio restritas próximas às instalações militares",
+          "fundeio_proibido": false
+        }
+      ],
+      "porto_mare": "salvador",
+      "fonte": "A conferir: Roteiro DHN e Avisos aos Navegantes",
+      "status": "rascunho"
+    },
+    {
+      "id": "bts-ilha-de-mare",
+      "nome": "Ilha de Maré",
+      "regiao": "baia-de-todos-os-santos",
+      "local": "Salvador, BA",
+      "lat": -12.77,
+      "lon": -38.53,
+      "coordenada_aproximada": true,
+      "abrigo_de": [
+        "E",
+        "NE"
+      ],
+      "fundo": "lama",
+      "profundidade_tipica_m": [
+        2,
+        5
+      ],
+      "restricoes": [],
+      "porto_mare": "salvador",
+      "fonte": "A conferir: Roteiro DHN",
+      "status": "rascunho"
+    }
+  ]
+}

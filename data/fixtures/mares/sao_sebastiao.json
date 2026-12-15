@@ -1,0 +1,68 @@
+{
+  "_aviso": "SINTÉTICO. Substituir por dados das Tábuas das Marés (CHM) do porto.",
+  "porto": "sao_sebastiao",
+  "data_base": "2027-01-15",
+  "referencia": "nível de redução da carta",
+  "eventos": [
+    {
+      "data_hora": "2027-01-15T03:12",
+      "tipo": "preamar",
+      "altura_m": 1.2
+    },
+    {
+      "data_hora": "2027-01-15T09:24",
+      "tipo": "baixa-mar",
+      "altura_m": 0.1
+    },
+    {
+      "data_hora": "2027-01-15T15:37",
+      "tipo": "preamar",
+      "altura_m": 1.2
+    },
+    {
+      "data_hora": "2027-01-15T21:49",
+      "tipo": "baixa-mar",
+      "altura_m": 0.1
+    },
+    {
+      "data_hora": "2027-01-16T04:02",
+      "tipo": "preamar",
+      "altura_m": 1.2
+    },
+    {
+      "data_hora": "2027-01-16T10:15",
+      "tipo": "baixa-mar",
+      "altura_m": 0.1
+    },
+    {
+      "data_hora": "2027-01-16T16:27",
+      "tipo": "preamar",
+      "altura_m": 1.2
+    },
+    {
+      "data_hora": "2027-01-16T22:40",
+      "tipo": "baixa-mar",
+      "altura_m": 0.1
+    },
+    {
+      "data_hora": "2027-01-17T04:52",
+      "tipo": "preamar",
+      "altura_m": 1.2
+    },
+    {
+      "data_hora": "2027-01-17T11:05",
+      "tipo": "baixa-mar",
+      "altura_m": 0.1
+    },
+    {
+      "data_hora": "2027-01-17T17:18",
+      "tipo": "preamar",
+      "altura_m": 1.2
+    },
+    {
+      "data_hora": "2027-01-17T23:30",
+      "tipo": "baixa-mar",
+      "altura_m": 0.1
+    }
+  ]
+}

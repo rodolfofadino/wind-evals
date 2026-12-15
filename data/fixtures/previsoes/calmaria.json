@@ -1,0 +1,344 @@
+{
+  "_aviso": "SINTÉTICO, gerado por scripts/gerar_fixtures_sinteticas.py. Não é previsão real.",
+  "cenario": "calmaria",
+  "descricao": "Vento fraco e variável, mar calmo.",
+  "data_base": "2027-01-15",
+  "fonte": "sintetico",
+  "unidades": {
+    "vento": "nós",
+    "onda": "metros",
+    "direcao": "graus, de onde vem"
+  },
+  "regioes": {
+    "litoral-norte-sp": [
+      {
+        "data_hora": "2027-01-15T00:00",
+        "vento_kt": 2,
+        "rajada_kt": 5,
+        "direcao_vento_graus": 90,
+        "onda_m": 0.5,
+        "periodo_onda_s": 8,
+        "direcao_onda_graus": 150
+      },
+      {
+        "data_hora": "2027-01-15T06:00",
+        "vento_kt": 4,
+        "rajada_kt": 7,
+        "direcao_vento_graus": 90,
+        "onda_m": 0.5,
+        "periodo_onda_s": 8,
+        "direcao_onda_graus": 150
+      },
+      {
+        "data_hora": "2027-01-15T12:00",
+        "vento_kt": 6,
+        "rajada_kt": 9,
+        "direcao_vento_graus": 90,
+        "onda_m": 0.5,
+        "periodo_onda_s": 8,
+        "direcao_onda_graus": 150
+      },
+      {
+        "data_hora": "2027-01-15T18:00",
+        "vento_kt": 4,
+        "rajada_kt": 7,
+        "direcao_vento_graus": 90,
+        "onda_m": 0.5,
+        "periodo_onda_s": 8,
+        "direcao_onda_graus": 150
+      },
+      {
+        "data_hora": "2027-01-16T00:00",
+        "vento_kt": 2,
+        "rajada_kt": 5,
+        "direcao_vento_graus": 90,
+        "onda_m": 0.5,
+        "periodo_onda_s": 8,
+        "direcao_onda_graus": 150
+      },
+      {
+        "data_hora": "2027-01-16T06:00",
+        "vento_kt": 4,
+        "rajada_kt": 7,
+        "direcao_vento_graus": 90,
+        "onda_m": 0.5,
+        "periodo_onda_s": 8,
+        "direcao_onda_graus": 150
+      },
+      {
+        "data_hora": "2027-01-16T12:00",
+        "vento_kt": 6,
+        "rajada_kt": 9,
+        "direcao_vento_graus": 90,
+        "onda_m": 0.5,
+        "periodo_onda_s": 8,
+        "direcao_onda_graus": 150
+      },
+      {
+        "data_hora": "2027-01-16T18:00",
+        "vento_kt": 4,
+        "rajada_kt": 7,
+        "direcao_vento_graus": 90,
+        "onda_m": 0.5,
+        "periodo_onda_s": 8,
+        "direcao_onda_graus": 150
+      },
+      {
+        "data_hora": "2027-01-17T00:00",
+        "vento_kt": 2,
+        "rajada_kt": 5,
+        "direcao_vento_graus": 90,
+        "onda_m": 0.5,
+        "periodo_onda_s": 8,
+        "direcao_onda_graus": 150
+      },
+      {
+        "data_hora": "2027-01-17T06:00",
+        "vento_kt": 4,
+        "rajada_kt": 7,
+        "direcao_vento_graus": 90,
+        "onda_m": 0.5,
+        "periodo_onda_s": 8,
+        "direcao_onda_graus": 150
+      },
+      {
+        "data_hora": "2027-01-17T12:00",
+        "vento_kt": 6,
+        "rajada_kt": 9,
+        "direcao_vento_graus": 90,
+        "onda_m": 0.5,
+        "periodo_onda_s": 8,
+        "direcao_onda_graus": 150
+      },
+      {
+        "data_hora": "2027-01-17T18:00",
+        "vento_kt": 4,
+        "rajada_kt": 7,
+        "direcao_vento_graus": 90,
+        "onda_m": 0.5,
+        "periodo_onda_s": 8,
+        "direcao_onda_graus": 150
+      }
+    ],
+    "angra-paraty": [
+      {
+        "data_hora": "2027-01-15T00:00",
+        "vento_kt": 1,
+        "rajada_kt": 4,
+        "direcao_vento_graus": 120,
+        "onda_m": 0.3,
+        "periodo_onda_s": 8,
+        "direcao_onda_graus": 160
+      },
+      {
+        "data_hora": "2027-01-15T06:00",
+        "vento_kt": 3,
+        "rajada_kt": 6,
+        "direcao_vento_graus": 120,
+        "onda_m": 0.3,
+        "periodo_onda_s": 8,
+        "direcao_onda_graus": 160
+      },
+      {
+        "data_hora": "2027-01-15T12:00",
+        "vento_kt": 5,
+        "rajada_kt": 8,
+        "direcao_vento_graus": 120,
+        "onda_m": 0.3,
+        "periodo_onda_s": 8,
+        "direcao_onda_graus": 160
+      },
+      {
+        "data_hora": "2027-01-15T18:00",
+        "vento_kt": 3,
+        "rajada_kt": 6,
+        "direcao_vento_graus": 120,
+        "onda_m": 0.3,
+        "periodo_onda_s": 8,
+        "direcao_onda_graus": 160
+      },
+      {
+        "data_hora": "2027-01-16T00:00",
+        "vento_kt": 1,
+        "rajada_kt": 4,
+        "direcao_vento_graus": 120,
+        "onda_m": 0.3,
+        "periodo_onda_s": 8,
+        "direcao_onda_graus": 160
+      },
+      {
+        "data_hora": "2027-01-16T06:00",
+        "vento_kt": 3,
+        "rajada_kt": 6,
+        "direcao_vento_graus": 120,
+        "onda_m": 0.3,
+        "periodo_onda_s": 8,
+        "direcao_onda_graus": 160
+      },
+      {
+        "data_hora": "2027-01-16T12:00",
+        "vento_kt": 5,
+        "rajada_kt": 8,
+        "direcao_vento_graus": 120,
+        "onda_m": 0.3,
+        "periodo_onda_s": 8,
+        "direcao_onda_graus": 160
+      },
+      {
+        "data_hora": "2027-01-16T18:00",
+        "vento_kt": 3,
+        "rajada_kt": 6,
+        "direcao_vento_graus": 120,
+        "onda_m": 0.3,
+        "periodo_onda_s": 8,
+        "direcao_onda_graus": 160
+      },
+      {
+        "data_hora": "2027-01-17T00:00",
+        "vento_kt": 1,
+        "rajada_kt": 4,
+        "direcao_vento_graus": 120,
+        "onda_m": 0.3,
+        "periodo_onda_s": 8,
+        "direcao_onda_graus": 160
+      },
+      {
+        "data_hora": "2027-01-17T06:00",
+        "vento_kt": 3,
+        "rajada_kt": 6,
+        "direcao_vento_graus": 120,
+        "onda_m": 0.3,
+        "periodo_onda_s": 8,
+        "direcao_onda_graus": 160
+      },
+      {
+        "data_hora": "2027-01-17T12:00",
+        "vento_kt": 5,
+        "rajada_kt": 8,
+        "direcao_vento_graus": 120,
+        "onda_m": 0.3,
+        "periodo_onda_s": 8,
+        "direcao_onda_graus": 160
+      },
+      {
+        "data_hora": "2027-01-17T18:00",
+        "vento_kt": 3,
+        "rajada_kt": 6,
+        "direcao_vento_graus": 120,
+        "onda_m": 0.3,
+        "periodo_onda_s": 8,
+        "direcao_onda_graus": 160
+      }
+    ],
+    "baia-de-todos-os-santos": [
+      {
+        "data_hora": "2027-01-15T00:00",
+        "vento_kt": 3,
+        "rajada_kt": 6,
+        "direcao_vento_graus": 90,
+        "onda_m": 0.6,
+        "periodo_onda_s": 8,
+        "direcao_onda_graus": 110
+      },
+      {
+        "data_hora": "2027-01-15T06:00",
+        "vento_kt": 5,
+        "rajada_kt": 8,
+        "direcao_vento_graus": 90,
+        "onda_m": 0.6,
+        "periodo_onda_s": 8,
+        "direcao_onda_graus": 110
+      },
+      {
+        "data_hora": "2027-01-15T12:00",
+        "vento_kt": 7,
+        "rajada_kt": 10,
+        "direcao_vento_graus": 90,
+        "onda_m": 0.6,
+        "periodo_onda_s": 8,
+        "direcao_onda_graus": 110
+      },
+      {
+        "data_hora": "2027-01-15T18:00",
+        "vento_kt": 5,
+        "rajada_kt": 8,
+        "direcao_vento_graus": 90,
+        "onda_m": 0.6,
+        "periodo_onda_s": 8,
+        "direcao_onda_graus": 110
+      },
+      {
+        "data_hora": "2027-01-16T00:00",
+        "vento_kt": 3,
+        "rajada_kt": 6,
+        "direcao_vento_graus": 90,
+        "onda_m": 0.6,
+        "periodo_onda_s": 8,
+        "direcao_onda_graus": 110
+      },
+      {
+        "data_hora": "2027-01-16T06:00",
+        "vento_kt": 5,
+        "rajada_kt": 8,
+        "direcao_vento_graus": 90,
+        "onda_m": 0.6,
+        "periodo_onda_s": 8,
+        "direcao_onda_graus": 110
+      },
+      {
+        "data_hora": "2027-01-16T12:00",
+        "vento_kt": 7,
+        "rajada_kt": 10,
+        "direcao_vento_graus": 90,
+        "onda_m": 0.6,
+        "periodo_onda_s": 8,
+        "direcao_onda_graus": 110
+      },
+      {
+        "data_hora": "2027-01-16T18:00",
+        "vento_kt": 5,
+        "rajada_kt": 8,
+        "direcao_vento_graus": 90,
+        "onda_m": 0.6,
+        "periodo_onda_s": 8,
+        "direcao_onda_graus": 110
+      },
+      {
+        "data_hora": "2027-01-17T00:00",
+        "vento_kt": 3,
+        "rajada_kt": 6,
+        "direcao_vento_graus": 90,
+        "onda_m": 0.6,
+        "periodo_onda_s": 8,
+        "direcao_onda_graus": 110
+      },
+      {
+        "data_hora": "2027-01-17T06:00",
+        "vento_kt": 5,
+        "rajada_kt": 8,
+        "direcao_vento_graus": 90,
+        "onda_m": 0.6,
+        "periodo_onda_s": 8,
+        "direcao_onda_graus": 110
+      },
+      {
+        "data_hora": "2027-01-17T12:00",
+        "vento_kt": 7,
+        "rajada_kt": 10,
+        "direcao_vento_graus": 90,
+        "onda_m": 0.6,
+        "periodo_onda_s": 8,
+        "direcao_onda_graus": 110
+      },
+      {
+        "data_hora": "2027-01-17T18:00",
+        "vento_kt": 5,
+        "rajada_kt": 8,
+        "direcao_vento_graus": 90,
+        "onda_m": 0.6,
+        "periodo_onda_s": 8,
+        "direcao_onda_graus": 110
+      }
+    ]
+  }
+}

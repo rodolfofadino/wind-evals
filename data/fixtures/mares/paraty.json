@@ -1,0 +1,68 @@
+{
+  "_aviso": "SINTÉTICO. Substituir por dados das Tábuas das Marés (CHM) do porto.",
+  "porto": "paraty",
+  "data_base": "2027-01-15",
+  "referencia": "nível de redução da carta",
+  "eventos": [
+    {
+      "data_hora": "2027-01-15T03:30",
+      "tipo": "preamar",
+      "altura_m": 1.3
+    },
+    {
+      "data_hora": "2027-01-15T09:42",
+      "tipo": "baixa-mar",
+      "altura_m": 0.1
+    },
+    {
+      "data_hora": "2027-01-15T15:55",
+      "tipo": "preamar",
+      "altura_m": 1.3
+    },
+    {
+      "data_hora": "2027-01-15T22:07",
+      "tipo": "baixa-mar",
+      "altura_m": 0.1
+    },
+    {
+      "data_hora": "2027-01-16T04:20",
+      "tipo": "preamar",
+      "altura_m": 1.3
+    },
+    {
+      "data_hora": "2027-01-16T10:33",
+      "tipo": "baixa-mar",
+      "altura_m": 0.1
+    },
+    {
+      "data_hora": "2027-01-16T16:45",
+      "tipo": "preamar",
+      "altura_m": 1.3
+    },
+    {
+      "data_hora": "2027-01-16T22:58",
+      "tipo": "baixa-mar",
+      "altura_m": 0.1
+    },
+    {
+      "data_hora": "2027-01-17T05:10",
+      "tipo": "preamar",
+      "altura_m": 1.3
+    },
+    {
+      "data_hora": "2027-01-17T11:23",
+      "tipo": "baixa-mar",
+      "altura_m": 0.1
+    },
+    {
+      "data_hora": "2027-01-17T17:36",
+      "tipo": "preamar",
+      "altura_m": 1.3
+    },
+    {
+      "data_hora": "2027-01-17T23:48",
+      "tipo": "baixa-mar",
+      "altura_m": 0.1
+    }
+  ]
+}

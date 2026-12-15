@@ -1,0 +1,68 @@
+{
+  "_aviso": "SINTÉTICO. Substituir por dados das Tábuas das Marés (CHM) do porto.",
+  "porto": "ubatuba",
+  "data_base": "2027-01-15",
+  "referencia": "nível de redução da carta",
+  "eventos": [
+    {
+      "data_hora": "2027-01-15T03:00",
+      "tipo": "preamar",
+      "altura_m": 1.2
+    },
+    {
+      "data_hora": "2027-01-15T09:12",
+      "tipo": "baixa-mar",
+      "altura_m": 0.1
+    },
+    {
+      "data_hora": "2027-01-15T15:25",
+      "tipo": "preamar",
+      "altura_m": 1.2
+    },
+    {
+      "data_hora": "2027-01-15T21:37",
+      "tipo": "baixa-mar",
+      "altura_m": 0.1
+    },
+    {
+      "data_hora": "2027-01-16T03:50",
+      "tipo": "preamar",
+      "altura_m": 1.2
+    },
+    {
+      "data_hora": "2027-01-16T10:03",
+      "tipo": "baixa-mar",
+      "altura_m": 0.1
+    },
+    {
+      "data_hora": "2027-01-16T16:15",
+      "tipo": "preamar",
+      "altura_m": 1.2
+    },
+    {
+      "data_hora": "2027-01-16T22:28",
+      "tipo": "baixa-mar",
+      "altura_m": 0.1
+    },
+    {
+      "data_hora": "2027-01-17T04:40",
+      "tipo": "preamar",
+      "altura_m": 1.2
+    },
+    {
+      "data_hora": "2027-01-17T10:53",
+      "tipo": "baixa-mar",
+      "altura_m": 0.1
+    },
+    {
+      "data_hora": "2027-01-17T17:06",
+      "tipo": "preamar",
+      "altura_m": 1.2
+    },
+    {
+      "data_hora": "2027-01-17T23:18",
+      "tipo": "baixa-mar",
+      "altura_m": 0.1
+    }
+  ]
+}
