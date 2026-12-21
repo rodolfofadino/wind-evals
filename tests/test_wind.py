@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 
 from app import rag, tools
-from app.agent import Barco, Prompt, Wind
+from app.agent import TRUNCADO, Barco, Prompt, Wind, resumir_resultado
 from app.llm import LLMResponse, ToolCall
 
 
@@ -119,6 +119,28 @@ def test_loop_do_agente_executa_tools_e_responde():
 
     assert turno.resposta.startswith("Sugiro o Saco do Céu")
     assert [c["name"] for c in turno.tool_calls] == ["previsao_marinha", "buscar_ancoragens"]
+    assert turno.tool_calls[0]["result"]["previsao"]
+    assert any(a["nome"] == "Saco do Céu" for a in turno.tool_calls[1]["result"]["ancoragens"])
     assert "calado 1.6 m" in llm.chamadas[0]["system"]
     assert "2027-01-15" in llm.chamadas[0]["system"]
     assert [m["role"] for m in historico] == ["user", "assistant", "tool", "assistant", "tool", "assistant"]
+
+
+def test_resultado_grande_e_cortado_de_forma_explicita():
+    pequeno = {"a": 1}
+    assert resumir_resultado(pequeno) is pequeno
+    cortado = resumir_resultado({"a": "x" * 100}, limite=20)
+    assert cortado.endswith(TRUNCADO) and len(cortado) == 20 + 1 + len(TRUNCADO)
+
+
+def test_base_inteira_cabe_sem_corte():
+    base = tools.buscar_ancoragens()
+    assert resumir_resultado(base) is base
+
+
+def test_modelo_recebe_o_resultado_sem_corte(monkeypatch):
+    monkeypatch.setattr("app.agent.executar_tool", lambda nome, args: {"a": "x" * 20_000})
+    llm = LLMFalso([LLMResponse("", [ToolCall("t1", "previsao_marinha", {})]), LLMResponse("ok")])
+    turno = Wind(llm=llm, prompt=Prompt()).responder([], "oi", Barco(), cenario="calmaria")
+    assert turno.tool_calls[0]["result"].endswith(TRUNCADO)
+    assert TRUNCADO not in llm.chamadas[1]["messages"][-1]["content"]

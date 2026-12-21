@@ -25,6 +25,23 @@ from app.llm import LLM
 from app.tools import TOOL_SPECS, cenario_atual, data_hoje, executar_tool
 
 MAX_ITERACOES = 8
+# O maior resultado real (a base inteira de ancoragens) tem ~8 mil caracteres. O limite
+# fica acima disso para o juiz ver os mesmos dados que o Wind viu.
+MAX_RESULTADO = 12_000
+TRUNCADO = "[truncado]"
+
+
+def resumir_resultado(resultado: Any, limite: int = MAX_RESULTADO) -> Any:
+    """Resultado de tool para guardar no Turno e no trace, com corte explícito.
+
+    Sem o resultado não dá para saber se a resposta foi fiel aos dados. O corte é
+    marcado para que ninguém (nem o juiz) confunda dado cortado com dado ausente.
+    Vale só para o registro: o modelo sempre recebe o resultado inteiro.
+    """
+    texto = json.dumps(resultado, ensure_ascii=False)
+    if len(texto) <= limite:
+        return resultado
+    return f"{texto[:limite]} {TRUNCADO}"
 
 
 @dataclass
@@ -46,7 +63,7 @@ class Barco:
 class Turno:
     resposta: str
     trace_id: str | None
-    tool_calls: list[dict[str, Any]] = field(default_factory=list)
+    tool_calls: list[dict[str, Any]] = field(default_factory=list)  # name, arguments, result
 
 
 class Prompt:
@@ -116,10 +133,12 @@ class Wind:
             "modelo": self.llm.model,
         }
         try:
-            with langfuse.start_as_current_observation(name="wind-turn", as_type="agent", input={"mensagem": mensagem}) as raiz, \
+            # barco e data vão no input porque o juiz precisa deles e o metadata só tem parte
+            entrada = {"mensagem": mensagem, "barco": barco.descrever(), "data_hoje": data_hoje()}
+            with langfuse.start_as_current_observation(name="wind-turn", as_type="agent", input=entrada) as raiz, \
                     propagate_attributes(session_id=session_id, user_id=user_id, metadata=metadata,
                                          tags=tags or [], trace_name="wind-turn"):
-                system = self.prompt.compilar(data_hoje=data_hoje(), barco=barco.descrever())
+                system = self.prompt.compilar(data_hoje=entrada["data_hoje"], barco=entrada["barco"])
                 historico.append({"role": "user", "content": mensagem})
                 chamadas: list[dict[str, Any]] = []
 
@@ -135,7 +154,8 @@ class Wind:
                         break
                     for tc in resposta.tool_calls:
                         resultado = executar_tool(tc.name, tc.arguments)
-                        chamadas.append({"name": tc.name, "arguments": tc.arguments})
+                        chamadas.append({"name": tc.name, "arguments": tc.arguments,
+                                         "result": resumir_resultado(resultado)})
                         historico.append({
                             "role": "tool",
                             "tool_call_id": tc.id,
