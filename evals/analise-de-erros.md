@@ -2,28 +2,21 @@
 
 Método de open coding e axial coding (Hamel Husain e Shreya Shankar). Nada de métrica antes de terminar esta página.
 
-## 1. Gerar e ler
+## 1. Gerar e exportar
 
 1. `python -m simulator.run -n 100` e confira no Langfuse que cada conversa virou uma sessão.
-2. Crie uma annotation queue `etapa-1-open-coding` e coloque 50 traces nela (filtre por tag `simulador`, misture personas).
-3. Crie a score config `primeiro_erro` (TEXT) para anotar.
+2. `python -m evals.analise.exportar_traces -n 50` gera `evals/analise/anotacoes.md`, misturando personas.
 
 ## 2. Open coding
 
-Para cada trace, leia a conversa e os spans de tool e anote **só o primeiro erro**, em texto livre, com o olhar de quem veleja. Se não houver erro, anote `ok`.
-
-| # | session_id | persona | primeiro erro (texto livre) |
-| --- | --- | --- | --- |
-| 1 | | | |
+Para cada trace, leia a conversa e o resultado das tools e preencha `primeiro_erro` com **só o primeiro erro**, em texto livre, com o olhar de quem veleja. Se não houver erro, escreva `ok`.
 
 ## 3. Axial coding
 
-Agrupe as anotações em categorias e conte.
+Releia as anotações, agrupe em categorias e preencha `categoria`. Depois rode `python -m evals.analise.contar`, que reescreve só o trecho abaixo. A coluna Definição é sua e fica preservada.
 
-| Modo de falha | Definição | Exemplo (session_id) | Frequência |
-| --- | --- | --- | --- |
-| | | | |
+<!-- contagem:inicio -->
+_(aguardando anotação)_
+<!-- contagem:fim -->
 
-## 4. Top 5
-
-O "pronto" da Etapa 1: os cinco modos de falha mais frequentes, com frequência. Cada um vira candidato a evaluator na Etapa 2, e a matriz do plano é revista a partir daqui.
+O "pronto" da Etapa 1 são os cinco modos de falha mais frequentes, com frequência. Cada um vira candidato a evaluator na Etapa 2, e a matriz do plano é revista a partir daqui.
