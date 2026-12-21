@@ -13,7 +13,7 @@ import json
 from collections import Counter
 from typing import Any
 
-from evals.calibration.comum import CONJUNTOS, PASTA, RODADAS, ler_humanos
+from evals.calibration.comum import CONJUNTOS, PASTA, RODADAS, custo_da_rodada, ler_humanos
 from evals.judges import JUIZES
 from evals.traces import url_do_trace
 
@@ -90,6 +90,15 @@ def secao(juiz: str, conjunto: str, linhas: list[dict], humanos: dict[str, dict]
     return "\n".join(out).rstrip()
 
 
+def custo_e_latencia(linhas: list[dict], custo_usd: float | None) -> str:
+    cobradas = sum(x["cobrado"] for x in linhas)
+    latencias = [x["latencia_s"] for x in linhas if x["latencia_s"] is not None]
+    custo = "não disponível no Langfuse" if custo_usd is None or not cobradas else \
+        f"US$ {custo_usd:.4f} na rodada, US$ {custo_usd / cobradas:.5f} por item ({cobradas} itens)"
+    latencia = f"{sum(latencias) / len(latencias):.1f} s por item" if latencias else "sem dados"
+    return f"- Custo do juiz: {custo}\n- Latência média: {latencia}"
+
+
 def montar_relatorio() -> str:
     partes = ["# Calibração dos juízes",
               "Gerado por `python -m evals.calibration.concordancia`. Não edite à mão: a próxima rodada sobrescreve."]
@@ -103,8 +112,11 @@ def montar_relatorio() -> str:
                     continue
                 linhas = [json.loads(x) for x in arquivo.read_text().splitlines()]
                 resumo = json.loads(arquivo.with_suffix(".json").read_text())
+                if resumo["custo_usd"] is None:  # a ingestão pode ter atrasado na hora da rodada
+                    resumo["custo_usd"] = custo_da_rodada(resumo["rodada"], sum(x["cobrado"] for x in linhas), espera_s=0)
                 humanos = ler_humanos(juiz, [x["trace_id"] for x in linhas])
                 partes.append(secao(juiz, conjunto, linhas, humanos))
+                partes.append(custo_e_latencia(linhas, resumo["custo_usd"]))
                 partes.append(f"Modelo do juiz: `{resumo['modelo_juiz']}` · prompt `{resumo['hash_prompt']}` · {resumo['quando']}")
     return "\n\n".join(partes) + "\n"
 

@@ -19,21 +19,22 @@ from datetime import datetime, timezone
 from langfuse import get_client, propagate_attributes
 
 from app.config import config
-from evals.calibration.comum import CONJUNTOS, HUMANOS, RODADAS, carregar_selecao, ler_humanos
-from evals.judges import JUIZES, Juiz
+from evals.calibration.comum import CONJUNTOS, HUMANOS, RODADAS, carregar_selecao, custo_da_rodada, ler_humanos
+from evals.judges import JUIZES, Juiz, VereditoInvalido
 from evals.traces import buscar_turnos
 
 
 def avaliar_item(juiz: Juiz, turno: dict, rodada: str) -> dict:
     """Uma linha do jsonl. Erro do juiz fica em `erro`, com `valor` nulo."""
     linha = {"trace_id": turno["trace_id"], "persona": turno["persona"], "valor": None, "raciocinio": None,
-             "erro": None, "latencia_s": None, "tokens": None}
+             "erro": None, "latencia_s": None, "tokens": None, "cobrado": True}
     try:
         with propagate_attributes(tags=["juiz", f"rodada:{rodada}"], trace_name=f"juiz_{juiz.nome}",
                                   metadata={"trace_avaliado": turno["trace_id"]}):
             v = juiz.avaliar(turno)
     except Exception as exc:
-        return {**linha, "erro": f"{type(exc).__name__}: {exc}"[:500]}
+        # Veredito inválido gastou tokens; falha da API não
+        return {**linha, "erro": f"{type(exc).__name__}: {exc}"[:500], "cobrado": isinstance(exc, VereditoInvalido)}
     get_client().create_score(
         score_id=f"{turno['trace_id']}-juiz_{juiz.nome}", trace_id=turno["trace_id"], name=f"juiz_{juiz.nome}",
         value=v.valor, data_type=juiz.tipo, comment=f"[{juiz.versao}] {v.raciocinio}", metadata=juiz.metadata)
@@ -72,7 +73,8 @@ def main() -> None:
     RODADAS.mkdir(exist_ok=True)
     base = f"{args.juiz}.{args.versao}.{args.conjunto}"
     (RODADAS / f"{base}.jsonl").write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in linhas))
-    resumo = {"rodada": rodada, "quando": datetime.now(timezone.utc).isoformat(timespec="seconds"), **juiz.metadata}
+    resumo = {"rodada": rodada, "quando": datetime.now(timezone.utc).isoformat(timespec="seconds"), **juiz.metadata,
+              "custo_usd": custo_da_rodada(rodada, sum(x["cobrado"] for x in linhas))}
     (RODADAS / f"{base}.json").write_text(json.dumps(resumo, ensure_ascii=False, indent=1) + "\n")
 
     erros = [x for x in linhas if x["erro"]]

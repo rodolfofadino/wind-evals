@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import time
 from typing import Any
 
 from langfuse import get_client
@@ -46,3 +47,30 @@ def ler_humanos(juiz: str, trace_ids: list[str]) -> dict[str, dict]:
             if not cursor:
                 break
     return notas
+
+
+def custo_da_rodada(rodada: str, chamadas: int, espera_s: float = 60) -> float | None:
+    """Custo em dólar que o Langfuse calculou para as chamadas da rodada.
+
+    Vem de lá para não manter tabela de preços aqui. A ingestão demora alguns
+    segundos, então espera até todas aparecerem. Devolve None se faltar alguma ou
+    se o Langfuse não souber o preço do modelo: soma parcial pareceria barata.
+    """
+    filtro = json.dumps([
+        {"type": "string", "column": "name", "operator": "=", "value": "juiz-llm"},
+        {"type": "arrayOptions", "column": "tags", "operator": "any of", "value": [f"rodada:{rodada}"]},
+    ])
+    limite = time.monotonic() + espera_s
+    while True:
+        custos, cursor = [], None
+        while True:
+            pagina = get_client().api.observations.get_many(fields="core,basic,usage", limit=100, cursor=cursor, filter=filtro)
+            custos += [o.total_cost for o in pagina.data if o.total_cost]
+            cursor = pagina.meta.cursor
+            if not cursor:
+                break
+        if chamadas and len(custos) >= chamadas:
+            return sum(custos)
+        if time.monotonic() >= limite:
+            return None
+        time.sleep(5)

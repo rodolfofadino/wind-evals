@@ -9,7 +9,7 @@ import pytest
 
 from app.llm import LLMResponse
 from evals.calibration import comum, criar_fila, rodar_juiz
-from evals.calibration.concordancia import concordancia, kappa, matriz, secao, taxas_binarias
+from evals.calibration.concordancia import concordancia, custo_e_latencia, kappa, matriz, secao, taxas_binarias
 from evals.calibration.selecionar import dividir, um_por_conversa
 from evals.judges import Juiz
 
@@ -102,3 +102,21 @@ def test_fila_e_configs_sao_criadas_uma_vez_so():
         assert criar_fila.garantir_fila(api, criar_fila.garantir_configs(api)) == "f1"
     assert [c.name for c in configs] == ["humano_fidelidade", "humano_postura"] and len(filas) == 1
     assert [c.label for c in configs[1].categories] == ["adequada", "ausente", "excessiva"]
+
+
+def test_custo_nunca_e_parcial(monkeypatch):
+    def cliente(custos):
+        r = SimpleNamespace(data=[SimpleNamespace(total_cost=c) for c in custos], meta=SimpleNamespace(cursor=None))
+        return lambda: SimpleNamespace(api=SimpleNamespace(observations=SimpleNamespace(get_many=lambda **_: r)))
+    monkeypatch.setattr(comum, "get_client", cliente([0.01, 0.03]))
+    assert comum.custo_da_rodada("r", 2, espera_s=0) == pytest.approx(0.04)
+    assert comum.custo_da_rodada("r", 3, espera_s=0) is None
+    monkeypatch.setattr(comum, "get_client", cliente([0.01, None]))
+    assert comum.custo_da_rodada("r", 2, espera_s=0) is None
+
+
+def test_resumo_de_custo_e_latencia():
+    linhas = [{"latencia_s": 1.0, "cobrado": True}, {"latencia_s": 3.0, "cobrado": True}, {"latencia_s": None, "cobrado": False}]
+    texto = custo_e_latencia(linhas, 0.04)
+    assert "US$ 0.02000 por item (2 itens)" in texto and "2.0 s" in texto
+    assert "não disponível" in custo_e_latencia(linhas, None)
