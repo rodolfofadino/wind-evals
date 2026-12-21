@@ -32,7 +32,7 @@ def test_buscar_turnos_pagina_e_descarta_sessao_incompleta(monkeypatch):
     base = datetime(2026, 1, 1)
 
     def obs(i, sessao, entrada='{"mensagem": "oi", "barco": "B", "data_hoje": "2027-01-15"}'):
-        return SimpleNamespace(trace_id=f"t{i}", session_id=sessao, user_id="persona:x", start_time=base + timedelta(minutes=i),
+        return SimpleNamespace(trace_id=f"t{i}", session_id=sessao, user_id="persona:x", metadata={"modo_previsao": "fixture"}, start_time=base + timedelta(minutes=i),
                                input=entrada, output='{"resposta": "ok", "tool_calls": []}')
     paginas = {None: ([obs(1, "a")], "c"), "c": ([obs(2, "b", '{"mensagem": "antigo"}'), obs(3, "b")], None)}
 

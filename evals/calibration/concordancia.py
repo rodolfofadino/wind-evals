@@ -1,0 +1,120 @@
+"""Compara o juiz com a anotação humana e escreve resultados.md.
+
+    python -m evals.calibration.concordancia
+
+Existe porque concordância geral engana: se 90% das respostas são boas, um juiz que
+aprova tudo concorda 90% das vezes. O kappa desconta o acaso, e as taxas de
+verdadeiros positivos e negativos mostram de que lado o juiz erra.
+"""
+
+from __future__ import annotations
+
+import json
+from collections import Counter
+from typing import Any
+
+from evals.calibration.comum import CONJUNTOS, PASTA, RODADAS, ler_humanos
+from evals.judges import JUIZES
+from evals.traces import url_do_trace
+
+RESULTADOS = PASTA / "resultados.md"
+Pares = list[tuple[Any, Any]]  # (humano, juiz)
+
+
+def concordancia(pares: Pares) -> float | None:
+    return sum(h == j for h, j in pares) / len(pares) if pares else None
+
+
+def kappa(pares: Pares) -> float | None:
+    """Cohen's kappa. Sem valor quando os dois usam uma única categoria: não há acaso a descontar."""
+    if not pares:
+        return None
+    n = len(pares)
+    humano, juiz = Counter(h for h, _ in pares), Counter(j for _, j in pares)
+    observada = sum(h == j for h, j in pares)
+    esperada = sum(humano[c] * juiz[c] for c in humano)  # em unidades de n², para comparar inteiros
+    if esperada == n * n:
+        return None
+    return (observada * n - esperada) / (n * n - esperada)
+
+
+def taxas_binarias(pares: Pares) -> tuple[float | None, float | None]:
+    """(verdadeiros positivos, verdadeiros negativos). Positivo é a resposta que a pessoa aprovou (1)."""
+    def taxa(classe: int) -> float | None:
+        do_humano = [j for h, j in pares if h == classe]
+        return sum(j == classe for j in do_humano) / len(do_humano) if do_humano else None
+    return taxa(1), taxa(0)
+
+
+def matriz(pares: Pares, categorias: list[Any]) -> list[list[int]]:
+    """Linhas são a pessoa, colunas são o juiz."""
+    conta = Counter(pares)
+    return [[conta[(h, j)] for j in categorias] for h in categorias]
+
+
+def _pct(v: float | None) -> str:
+    return "indefinido" if v is None else f"{v:.0%}"
+
+
+def _linha(texto: str, limite: int = 400) -> str:
+    texto = " ".join(texto.split())
+    return texto if len(texto) <= limite else texto[:limite] + "…"
+
+
+def secao(juiz: str, conjunto: str, linhas: list[dict], humanos: dict[str, dict], url=url_do_trace) -> str:
+    rotulos = {valor: nome for nome, valor in JUIZES[juiz]["vereditos"].items()}
+    validas = [x for x in linhas if not x["erro"] and x["trace_id"] in humanos]
+    pares = [(humanos[x["trace_id"]]["valor"], x["valor"]) for x in validas]
+    k = kappa(pares)
+    por_classe = Counter(h for h, _ in pares)
+    out = [f"### {conjunto}", "",
+           f"- Pares comparados: {len(pares)} (na anotação humana: "
+           + ", ".join(f"{nome}={por_classe[v]}" for v, nome in rotulos.items()) + ")",
+           f"- Vereditos com erro, sem nota: {sum(bool(x['erro']) for x in linhas)}",
+           f"- Concordância geral: {_pct(concordancia(pares))}",
+           f"- Cohen's kappa: {'indefinido' if k is None else f'{k:.2f}'}"]
+    if JUIZES[juiz]["tipo"] == "BOOLEAN":
+        vp, vn = taxas_binarias(pares)
+        out += [f"- Verdadeiros positivos (a pessoa aprovou e o juiz também): {_pct(vp)}",
+                f"- Verdadeiros negativos (a pessoa reprovou e o juiz também): {_pct(vn)}"]
+    out += ["", "| pessoa ↓ / juiz → | " + " | ".join(rotulos.values()) + " |", "| --- |" + " --- |" * len(rotulos)]
+    out += [f"| {nome} | " + " | ".join(map(str, numeros)) + " |"
+            for nome, numeros in zip(rotulos.values(), matriz(pares, list(rotulos)))]
+    diferentes = [x for x in validas if x["valor"] != humanos[x["trace_id"]]["valor"]]
+    out += ["", f"Discordâncias: {len(diferentes)}", ""]
+    for x in diferentes:
+        h = humanos[x["trace_id"]]
+        nota = f" Pessoa: {_linha(h['comentario'])}" if h["comentario"] else ""
+        out.append(f"- [{x['trace_id'][:8]}]({url(x['trace_id'])}) ({x['persona']}): pessoa `{rotulos.get(h['valor'], h['valor'])}`, "
+                   f"juiz `{rotulos[x['valor']]}`.{nota} Juiz: {_linha(x['raciocinio'])}")
+    return "\n".join(out).rstrip()
+
+
+def montar_relatorio() -> str:
+    partes = ["# Calibração dos juízes",
+              "Gerado por `python -m evals.calibration.concordancia`. Não edite à mão: a próxima rodada sobrescreve."]
+    for juiz in JUIZES:
+        versoes = sorted({a.name.split(".")[1] for a in RODADAS.glob(f"{juiz}.*.jsonl")}, key=lambda v: (len(v), v))
+        for versao in versoes:
+            partes.append(f"## {juiz} · {versao}")
+            for conjunto in CONJUNTOS:
+                arquivo = RODADAS / f"{juiz}.{versao}.{conjunto}.jsonl"
+                if not arquivo.exists():
+                    continue
+                linhas = [json.loads(x) for x in arquivo.read_text().splitlines()]
+                resumo = json.loads(arquivo.with_suffix(".json").read_text())
+                humanos = ler_humanos(juiz, [x["trace_id"] for x in linhas])
+                partes.append(secao(juiz, conjunto, linhas, humanos))
+                partes.append(f"Modelo do juiz: `{resumo['modelo_juiz']}` · prompt `{resumo['hash_prompt']}` · {resumo['quando']}")
+    return "\n\n".join(partes) + "\n"
+
+
+def main() -> None:
+    if not any(RODADAS.glob("*.jsonl")):
+        raise SystemExit("Nenhuma rodada ainda. Rode antes: python -m evals.calibration.rodar_juiz")
+    RESULTADOS.write_text(montar_relatorio())
+    print(f"Escrito em evals/calibration/{RESULTADOS.name}")
+
+
+if __name__ == "__main__":
+    main()

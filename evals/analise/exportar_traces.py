@@ -70,7 +70,7 @@ def main() -> None:
         raise SystemExit(f"{args.saida} já existe e pode ter anotações suas. Use --saida ou --sobrescrever.")
     turnos, incompletos = buscar_turnos()
     if incompletos:
-        print(f"{incompletos} traces ignorados: a sessão tem turno sem resultado de tool ou sem resposta.")
+        print(f"{incompletos} traces ignorados: a sessão tem turno sem resultado de tool, sem resposta ou com previsão ao vivo.")
     if not turnos:
         raise SystemExit("Nenhum trace completo do simulador. Rode antes: python -m simulator.run -n 100")
     amostra = amostrar_por_persona(turnos, args.n, args.seed)

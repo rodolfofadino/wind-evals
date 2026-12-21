@@ -40,12 +40,13 @@ def _turno(obs: Any) -> dict:
         "data_hoje": entrada.get("data_hoje"),
         "resposta": saida.get("resposta", ""),
         "tool_calls": saida.get("tool_calls") or [],
+        "modo_previsao": _json(obs.metadata).get("modo_previsao"),
     }
 
 
 def completo(turno: dict) -> bool:
-    """Falso para traces antigos (sem barco ou sem `result`) e turnos que falharam no meio."""
-    return bool(turno["barco"] and turno["resposta"]) and all("result" in c for c in turno["tool_calls"])
+    """Falso para traces antigos (sem barco ou sem `result`), turnos que falharam e previsão ao vivo."""
+    return bool(turno["barco"] and turno["resposta"]) and turno["modo_previsao"] == "fixture" and all("result" in c for c in turno["tool_calls"])
 
 
 def com_contexto(turnos: list[dict]) -> list[dict]:
@@ -70,7 +71,7 @@ def buscar_turnos(tag: str = TAG_SIMULADOR) -> tuple[list[dict], int]:
     todos, cursor = [], None
     while True:
         pagina = get_client().api.observations.get_many(
-            fields="core,basic,io,trace_context", limit=100, cursor=cursor, filter=filtro)
+            fields="core,basic,io,metadata,trace_context", limit=100, cursor=cursor, filter=filtro)
         todos += [_turno(o) for o in pagina.data]
         cursor = pagina.meta.cursor
         if not cursor:
