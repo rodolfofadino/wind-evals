@@ -33,6 +33,33 @@ python -m simulator.run -n 10                 # comece pequeno e olhe os traces
 python -m simulator.run -n 100 --paralelo 6
 ```
 
+### Post 2: LLM-as-a-judge e calibração
+
+O juiz só vale como métrica depois de concordar com uma pessoa. A ordem importa: anote antes de ver a nota do juiz.
+
+```bash
+# 1. conversas novas (as antigas não têm o resultado das tools no trace)
+SIM_MODEL=gpt-5.4-mini python -m simulator.run -n 100 --paralelo 4
+
+# 2. análise de erros: exporta, você anota evals/analise/anotacoes.md, conta
+python -m evals.analise.exportar_traces -n 50
+python -m evals.analise.contar
+
+# 3. calibração: escolhe os traces, cria a fila, você anota no Langfuse
+python -m evals.calibration.selecionar -n 45
+python -m evals.calibration.criar_fila
+
+# 4. juiz no dev, leitura das discordâncias, novo prompt, de novo; o teste só no fim
+python -m evals.calibration.rodar_juiz --juiz fidelidade_aos_dados --versao v1 --conjunto dev
+python -m evals.calibration.rodar_juiz --juiz postura_seguranca --versao v1 --conjunto dev
+python -m evals.calibration.concordancia
+
+# 5. juízes calibrados dentro do experimento
+python -m experiments.comparar_prompts --judges --versao-juiz v1
+```
+
+O modelo do juiz vem de `WIND_JUDGE_PROVIDER` e `WIND_JUDGE_MODEL`. Use um diferente do Wind. Detalhes e leitura dos números em [evals/calibration](evals/calibration/README.md).
+
 ## Como está montado
 
 | Peça | Arquivo | O que faz |
@@ -45,6 +72,10 @@ python -m simulator.run -n 100 --paralelo 6
 | Base | [data/ancoragens.json](data/ancoragens.json) | 17 ancoragens em 3 regiões, todas `rascunho` |
 | Fixtures | [data/fixtures](data/fixtures) | 5 cenários de previsão e 5 tábuas de maré **sintéticos** |
 | Simulador | [simulator/](simulator) | 10 personas, conversa com o Wind e manda o score `satisfacao` |
+| Evaluators de código | [evals/evaluators](evals/evaluators) | `restricoes` e `consultou_tools` |
+| Juízes | [evals/judges](evals/judges) | `fidelidade_aos_dados` e `postura_seguranca`, com prompts em [prompts/judges](prompts/judges) |
+| Análise de erros | [evals/analise](evals/analise) | Exporta traces para anotar e conta as categorias |
+| Calibração | [evals/calibration](evals/calibration) | Juiz contra pessoa: kappa, matriz de confusão, custo e latência |
 
 ### Previsão gravada x ao vivo
 
@@ -61,7 +92,9 @@ python scripts/gerar_fixtures_sinteticas.py                    # regenera os sin
 
 - [x] Etapa 1 (código): app, tools, RAG, instrumentação, prompt v1, simulador
 - [ ] Etapa 1 (dados): revisar a base, chegar a ~40 ancoragens, gerar ~100 conversas, análise de erros → [evals/analise-de-erros.md](evals/analise-de-erros.md)
-- [ ] Etapa 2: dataset `wind-golden`, code evaluators, judge de postura de segurança, calibração, `run_experiment`
+- [x] Etapa 2 (código): evaluators de código, `run_experiment`, juízes de fidelidade e de postura, scripts de calibração
+- [ ] Etapa 2 (dados): anotar os traces, calibrar os juízes no dev e medir no teste → `evals/calibration/resultados.md`
+- [ ] Etapa 2: dataset `wind-golden`
 - [ ] Etapa 3: gate de CI, avaliação online, loop produção → dataset
 
 Uma tag git por post: `post-1`, `post-2`, `post-3`.
