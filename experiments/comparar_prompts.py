@@ -3,6 +3,7 @@
     python -m experiments.comparar_prompts                                  # v1 x v2, todos os casos, 2 repetições
     python -m experiments.comparar_prompts --casos restricoes -r 3
     python -m experiments.comparar_prompts --variante v1=prompts/wind-system.v1.md --variante prod=@production
+    python -m experiments.comparar_prompts --judges                         # inclui os juízes LLM (custa mais)
 
 Variante: nome=arquivo (prompt local) ou nome=@label / nome=@versão (Prompt Management).
 Cada variante vira um run do experimento no Langfuse, com um trace por item, e
@@ -14,7 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 import yaml
 from langfuse import Evaluation, get_client
@@ -23,6 +24,7 @@ from app.agent import Barco, Prompt, Wind
 from app.config import ROOT, config
 from evals.evaluators.restricoes import avaliar_restricoes
 from evals.evaluators.uso_de_tools import avaliar_uso_de_tools
+from evals.judges import JUIZES, Juiz, avaliador_de_experimento
 
 DATASETS = ROOT / "evals" / "datasets"
 EVALUATORS = [avaliar_restricoes, avaliar_uso_de_tools]
@@ -46,16 +48,24 @@ def criar_prompt(origem: str) -> Prompt:
     return Prompt(arquivo=str(ROOT / origem))
 
 
+def nota(avaliacao: Evaluation) -> float:
+    """1 ou 0, para tirar taxa. Nos scores por categoria só `adequada` conta como 1."""
+    if isinstance(avaliacao.value, str):
+        return float(avaliacao.value == "adequada")
+    return float(avaliacao.value)
+
+
 def taxas(*, item_results, **_) -> list[Evaluation]:
     valores: dict[str, list[float]] = defaultdict(list)
     for r in item_results:
         for e in r.evaluations:
-            valores[e.name].append(e.value)
+            valores[e.name].append(nota(e))
     return [Evaluation(name=f"{nome}_taxa", value=sum(v) / len(v), comment=f"{sum(v):g}/{len(v)}")
             for nome, v in valores.items()]
 
 
-def rodar_variante(experimento: str, nome: str, origem: str, itens: list[dict], concorrencia: int):
+def rodar_variante(experimento: str, nome: str, origem: str, itens: list[dict], concorrencia: int,
+                   juizes: list | None = None):
     wind = Wind(prompt=criar_prompt(origem))
 
     def tarefa(*, item, **_):
@@ -70,7 +80,7 @@ def rodar_variante(experimento: str, nome: str, origem: str, itens: list[dict], 
         description=f"Prompt {wind.prompt.nome}",
         data=itens,
         task=tarefa,
-        evaluators=EVALUATORS,
+        evaluators=[*EVALUATORS, *(juizes or [])],
         run_evaluators=[taxas],
         max_concurrency=concorrencia,
         metadata={"variante": nome, "prompt": wind.prompt.nome, "modelo": config.wind_model},
@@ -82,6 +92,7 @@ def resumir(experimento: str, nome: str, resultado) -> dict[str, list[float]]:
     saida.parent.mkdir(exist_ok=True)
     por_score: dict[str, list[float]] = defaultdict(list)
     por_caso: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
+    categorias: dict[str, Counter] = defaultdict(Counter)
     falhas = []
     with saida.open("w") as f:
         for r in resultado.item_results:
@@ -90,14 +101,17 @@ def resumir(experimento: str, nome: str, resultado) -> dict[str, list[float]]:
                                 "scores": {e.name: e.value for e in r.evaluations},
                                 "comentarios": {e.name: e.comment for e in r.evaluations}}, ensure_ascii=False) + "\n")
             for e in r.evaluations:
-                por_score[e.name].append(e.value)
-                por_caso[caso][e.name].append(e.value)
-                if not e.value:
+                por_score[e.name].append(nota(e))
+                por_caso[caso][e.name].append(nota(e))
+                if isinstance(e.value, str):
+                    categorias[e.name][e.value] += 1
+                if not nota(e):
                     falhas.append((caso, e.name, e.comment))
 
     print(f"\n=== {nome}")
     for score, v in por_score.items():
-        print(f"  {score:<18} {sum(v):g}/{len(v)} ({sum(v) / len(v):.0%})")
+        distribuicao = ", ".join(f"{c}={n}" for c, n in categorias[score].most_common()) if score in categorias else ""
+        print(f"  {score:<21} {sum(v):g}/{len(v)} ({sum(v) / len(v):.0%})  {distribuicao}".rstrip())
     print("  por caso:")
     for caso, scores in por_caso.items():
         print(f"    {caso:<26} " + "  ".join(f"{s}={sum(v):g}/{len(v)}" for s, v in scores.items()))
@@ -116,14 +130,30 @@ def main() -> None:
     p.add_argument("--experimento", default="wind-prompts")
     p.add_argument("-r", "--repeticoes", type=int, default=2)
     p.add_argument("--concorrencia", type=int, default=4)
+    p.add_argument("--judges", action="store_true", help="inclui os juízes LLM: " + ", ".join(JUIZES))
+    p.add_argument("--versao-juiz", default="v1", help="versão do prompt dos juízes")
     args = p.parse_args()
 
+    if config.forecast_mode != "fixture":
+        raise SystemExit("Experimento só roda com previsão gravada: use WIND_FORECAST_MODE=fixture.")
     conjuntos = args.casos or sorted(x.stem for x in DATASETS.glob("*.yaml"))
     itens = carregar_itens(conjuntos, args.repeticoes)
     print(f"{len(itens)} itens de {', '.join(conjuntos)} · modelo {config.wind_model}")
+    prontos = [Juiz(nome, args.versao_juiz) for nome in JUIZES] if args.judges else []
+    if prontos:
+        print(f"Juízes {args.versao_juiz} · modelo {config.judge_model}")
+        if config.judge_model == config.wind_model:
+            print("Aviso: o juiz usa o mesmo modelo do Wind e tende a aprovar o próprio texto.")
     for spec in args.variante or PADRAO:
         nome, origem = spec.split("=", 1)
-        resumir(args.experimento, nome, rodar_variante(args.experimento, nome, origem, itens, args.concorrencia))
+        erros: list[str] = []
+        latencias: list[float] = []
+        juizes = [avaliador_de_experimento(j, erros, latencias) for j in prontos]
+        resumir(args.experimento, nome, rodar_variante(args.experimento, nome, origem, itens, args.concorrencia, juizes))
+        if latencias:
+            print(f"  juízes: latência média {sum(latencias) / len(latencias):.1f}s, {len(erros)} vereditos com erro (sem nota)")
+        for erro in erros:
+            print(f"  ! {erro[:200]}")
     get_client().flush()
 
 

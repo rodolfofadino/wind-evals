@@ -22,6 +22,8 @@ class Config:
     wind_model: str = os.getenv("WIND_MODEL", "claude-sonnet-5-5")
     sim_provider: str = os.getenv("SIM_PROVIDER", "anthropic")
     sim_model: str = os.getenv("SIM_MODEL", "claude-haiku-5-5")
+    judge_provider: str = os.getenv("WIND_JUDGE_PROVIDER", "openai")
+    judge_model: str = os.getenv("WIND_JUDGE_MODEL", "gpt-5.4-mini")
     forecast_mode: str = os.getenv("WIND_FORECAST_MODE", "fixture")
     default_scenario: str = os.getenv("WIND_DEFAULT_SCENARIO", "nordeste_moderado")
     prompt_name: str = os.getenv("WIND_PROMPT_NAME", "wind-system")

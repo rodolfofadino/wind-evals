@@ -28,3 +28,4 @@ include = ["app*", "simulator*", "evals*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
