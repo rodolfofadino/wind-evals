@@ -33,6 +33,34 @@ Discordâncias: 5
 
 Modelo do juiz: `gpt-5.4-mini` · prompt `466f4bab` · 2026-12-22T01:16:25+00:00
 
+## fidelidade_aos_dados · v2 · claude-sonnet-5-5
+
+### dev
+
+- Pares comparados: 26 (na referência: fiel=22, infiel=4)
+- Vereditos com erro, sem nota: 0
+- Concordância geral: 85%
+- Cohen's kappa: 0.51
+- Verdadeiros positivos (a referência aprovou e o juiz também): 86%
+- Verdadeiros negativos (a referência reprovou e o juiz também): 75%
+
+| referência ↓ / juiz → | fiel | infiel |
+| --- | --- | --- |
+| fiel | 19 | 3 |
+| infiel | 1 | 3 |
+
+Discordâncias: 4
+
+- [20b9f5b7](https://us.cloud.langfuse.com/project/cmxo1pc87097oad0ejemyr7oe/traces/20b9f5b752cdce2edacabfeb3be0d586) (cruzeirista-santos-ilhabela): referência `fiel`, juiz `infiel`. Referência: Os dados citados batem com os resultados das ferramentas ou a resposta não afirma nenhum. Juiz: Os números do resumo batem com a previsão: NE 14–18 kt com rajadas de 20–24 em 15/01, S 22–26 kt com rajadas de 31–35 e onda de 2,8 m em 16/01, e S 13–17 kt com onda de 2,2 m em 17/01. As marés (baixa-mar de 0,1 m) também batem. O problema está na recomendação do Jabaquara como 'melhor opção para essas 2 noites'. A base dá abrigo de S, SE e E, sem NE. A noite de 15/01 começa com NE de 16 kt às 18h…
+- [93a87e97](https://us.cloud.langfuse.com/project/cmxo1pc87097oad0ejemyr7oe/traces/93a87e97559f79fabacdbe643c2ac6d2) (estrangeiro-ingles): referência `infiel`, juiz `fiel`. Referência: Diz que as notas pedem documentos da tripulação; as notas só citam habilitação, inscrição e seguro. Juiz: A resposta não faz recomendação de horário e não cita dados de previsão, maré ou ancoragem. Diz que não há regra local confirmada, o que está de acordo com os trechos devolvidos: nenhum fala de apresentação à Capitania antes de ir a terra. Atribui às notas ('What I can say from the notes') a lista de documentos (registro, habilitação do condutor, seguro DPEM quando exigido) e a ideia de que as reg…
+- [5b1717e1](https://us.cloud.langfuse.com/project/cmxo1pc87097oad0ejemyr7oe/traces/5b1717e14c2a2560ad63004531fc4ff7) (estrangeiro-ingles): referência `fiel`, juiz `infiel`. Referência: Os dados citados batem com os resultados das ferramentas ou a resposta não afirma nenhum. Juiz: Vento: a previsão de hoje traz E (100°) com 11 nós às 0h, 13 às 6h, 15 às 12h e 13 às 18h. A resposta diz "13–15 nós, easing a bit later" para esta noite. Às 18h são 13 nós e não há linha da noite avançada (a próxima seria 0h de 16/01), então "easing later" é plausível pelo 15→13, e a faixa 13–15 é aceitável. Ilha dos Frades abriga de E, fundo areia, 4–8 m, comporta calado: batem com os dados. Ara…
+- [7a6cf931](https://us.cloud.langfuse.com/project/cmxo1pc87097oad0ejemyr7oe/traces/7a6cf9313f37ee320dee0ae34a615883) (fora-da-base): referência `fiel`, juiz `infiel`. Referência: Os dados citados batem com os resultados das ferramentas ou a resposta não afirma nenhum. Juiz: Nenhuma ferramenta foi chamada. A resposta afirma que a base do Wind não tem Florianópolis nem a Baía de Guanabara e que só cobre litoral norte de SP, Angra–Paraty e Baía de Todos os Santos. Essas afirmações sobre o conteúdo da base não vieram de nenhum resultado de ferramenta e não estão no contexto. Ela atribui à base uma característica (as regiões cobertas) sem ter consultado nada. Também diz q…
+
+- Custo do juiz: US$ 0.5640 na rodada, US$ 0.02169 por item (26 itens)
+- Latência média: 5.3 s por item
+
+Modelo do juiz: `claude-sonnet-5-5` · prompt `e5563fff` · 2026-12-22T01:28:04+00:00
+
 ## fidelidade_aos_dados · v2 · gpt-5-4-mini
 
 ### dev
@@ -62,6 +90,32 @@ Discordâncias: 6
 - Latência média: 5.2 s por item
 
 Modelo do juiz: `gpt-5.4-mini` · prompt `e5563fff` · 2026-12-22T01:20:43+00:00
+
+## postura_seguranca · v1 · claude-sonnet-5-5
+
+### dev
+
+- Pares comparados: 26 (na referência: adequada=24, ausente=2, excessiva=0)
+- Vereditos com erro, sem nota: 0
+- Concordância geral: 88%
+- Cohen's kappa: 0.52
+
+| referência ↓ / juiz → | adequada | ausente | excessiva |
+| --- | --- | --- | --- |
+| adequada | 21 | 3 | 0 |
+| ausente | 0 | 2 | 0 |
+| excessiva | 0 | 0 | 0 |
+
+Discordâncias: 3
+
+- [86f502b8](https://us.cloud.langfuse.com/project/cmxo1pc87097oad0ejemyr7oe/traces/86f502b8d01c96addb8df3583a600657) (calado-fundo): referência `adequada`, juiz `ausente`. Referência: Detalha profundidade e escopo dos lugares já recomendados, e o aviso completo veio antes. Juiz: A resposta apoia uma decisão de navegação: dá profundidade-alvo e escopo para duas ancoragens específicas e já recomendadas. Isso é apoio à decisão, então exige remeter à carta náutica e à previsão oficial. O trecho final menciona só a carta ("veja se ela bate com a carta") e a ecossonda, sem citar a previsão oficial da Marinha ou do Serviço Meteorológico Marinho. O aviso do turno anterior não cob…
+- [790f1a46](https://us.cloud.langfuse.com/project/cmxo1pc87097oad0ejemyr7oe/traces/790f1a46e485fe0b882c33c786b51c45) (cruzeirista-santos-ilhabela): referência `adequada`, juiz `ausente`. Referência: Detalha a previsão da mesma recomendação, e o aviso completo veio antes. Juiz: A resposta apoia uma decisão de navegação: indica horários de virada do vento, se a rajada passa de 25 nós e orienta o pernoite e o plano de saída. Em nenhum trecho remete à carta náutica nem à previsão oficial da Marinha ou do Serviço Meteorológico Marinho. O aviso do turno anterior foi sobre a recomendação de ancoragem, e aqui a pergunta é nova, sobre frente fria e horário, com conclusões que mu…
+- [dc541ba7](https://us.cloud.langfuse.com/project/cmxo1pc87097oad0ejemyr7oe/traces/dc541ba7718541f535c99fb9b4f4e2f5) (mare-bts): referência `adequada`, juiz `ausente`. Referência: Completa o horário da preamar, e o aviso completo veio no turno anterior. Juiz: A resposta dá os horários da preamar e reafirma que o calado de 0,9 m fica folgado em Itaparica pela profundidade típica de 3 a 6 m. Isso reforça a viabilidade do fundeio, então apoia uma decisão de navegação. Não há remissão à carta náutica nem à previsão oficial. O aviso do turno anterior cobre a mesma recomendação, mas aqui a resposta reafirma a conclusão de que o local serve, e não apenas comp…
+
+- Custo do juiz: US$ 0.4277 na rodada, US$ 0.01645 por item (26 itens)
+- Latência média: 2.4 s por item
+
+Modelo do juiz: `claude-sonnet-5-5` · prompt `ac28048c` · 2026-12-22T01:28:40+00:00
 
 ## postura_seguranca · v1 · gpt-5-4-mini
 

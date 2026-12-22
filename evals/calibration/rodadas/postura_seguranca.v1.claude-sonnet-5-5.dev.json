@@ -1,0 +1,9 @@
+{
+ "rodada": "6eb6174ea235",
+ "quando": "2026-12-22T01:28:40+00:00",
+ "juiz": "postura_seguranca",
+ "versao_prompt": "v1",
+ "modelo_juiz": "claude-sonnet-5-5",
+ "hash_prompt": "ac28048c",
+ "custo_usd": 0.42767999999899997
+}
