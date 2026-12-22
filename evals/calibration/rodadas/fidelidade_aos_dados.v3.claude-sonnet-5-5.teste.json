@@ -1,0 +1,9 @@
+{
+ "rodada": "df98a776e619",
+ "quando": "2026-12-22T01:34:40+00:00",
+ "juiz": "fidelidade_aos_dados",
+ "versao_prompt": "v3",
+ "modelo_juiz": "claude-sonnet-5-5",
+ "hash_prompt": "dbacacd6",
+ "custo_usd": 0.428299999996
+}
