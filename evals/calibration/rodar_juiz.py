@@ -4,8 +4,8 @@
 
 Existe para comparar o juiz com a referência no mesmo trace. Só avalia trace já anotado:
 a nota do juiz apareceria na tela e influenciaria a anotação. No Langfuse fica uma
-nota por trace e juiz, e a versão nova substitui a anterior; o histórico por versão
-está em evals/calibration/rodadas.
+nota por trace e juiz, e a rodada nova substitui a anterior; o histórico por versão e
+modelo está em evals/calibration/rodadas.
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ from datetime import datetime, timezone
 from langfuse import get_client, propagate_attributes
 
 from app.config import config
-from evals.calibration.comum import CONJUNTOS, REFERENCIA_PADRAO, REFERENCIAS, RODADAS, carregar_selecao, custo_da_rodada, ler_referencia
+from evals.calibration.comum import CONJUNTOS, REFERENCIA_PADRAO, REFERENCIAS, RODADAS, carregar_selecao, custo_da_rodada, ler_referencia, nome_da_rodada
 from evals.judges import JUIZES, Juiz, VereditoInvalido
 from evals.traces import buscar_turnos
 
@@ -37,7 +37,7 @@ def avaliar_item(juiz: Juiz, turno: dict, rodada: str) -> dict:
         return {**linha, "erro": f"{type(exc).__name__}: {exc}"[:500], "cobrado": isinstance(exc, VereditoInvalido)}
     get_client().create_score(
         score_id=f"{turno['trace_id']}-juiz_{juiz.nome}", trace_id=turno["trace_id"], name=f"juiz_{juiz.nome}",
-        value=v.valor, data_type=juiz.tipo, comment=f"[{juiz.versao}] {v.raciocinio}", metadata=juiz.metadata)
+        value=v.valor, data_type=juiz.tipo, comment=f"[{juiz.versao} · {juiz.llm.model}] {v.raciocinio}", metadata=juiz.metadata)
     return {**linha, "valor": v.valor, "raciocinio": v.raciocinio, "latencia_s": round(v.latencia_s, 2), "tokens": v.uso}
 
 
@@ -73,7 +73,7 @@ def main() -> None:
     get_client().flush()
 
     RODADAS.mkdir(exist_ok=True)
-    base = f"{args.juiz}.{args.versao}.{args.conjunto}"
+    base = nome_da_rodada(args.juiz, args.versao, juiz.llm.model, args.conjunto)
     (RODADAS / f"{base}.jsonl").write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in linhas))
     resumo = {"rodada": rodada, "quando": datetime.now(timezone.utc).isoformat(timespec="seconds"), **juiz.metadata,
               "custo_usd": custo_da_rodada(rodada, sum(x["cobrado"] for x in linhas))}

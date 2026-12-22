@@ -94,7 +94,7 @@ class Juiz:
         self.tipo, self.vereditos = JUIZES[nome]["tipo"], JUIZES[nome]["vereditos"]
         self.prompt = arquivo.read_text()
         # Folga nos tokens: modelos de raciocínio gastam parte do limite antes de escrever
-        self.llm = llm or LLM(config.judge_provider, config.judge_model, max_tokens=4000)
+        self.llm = llm or LLM(config.judge_provider, config.judge_model, max_tokens=16000)
 
     @property
     def metadata(self) -> dict[str, str]:

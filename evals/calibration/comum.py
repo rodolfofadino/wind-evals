@@ -30,6 +30,11 @@ def carregar_selecao(conjunto: str | None = None) -> list[dict]:
     return [i for i in itens if conjunto in (None, i["conjunto"])]
 
 
+def nome_da_rodada(juiz: str, versao: str, modelo: str, conjunto: str) -> str:
+    """juiz.versao.modelo.conjunto. O ponto separa os campos, então `gpt-5.4-mini` vira `gpt-5-4-mini`."""
+    return f"{juiz}.{versao}.{modelo.replace('.', '-').replace('/', '-')}.{conjunto}"
+
+
 def normalizar_valor(valor: Any) -> int | str:
     """BOOLEAN chega como bool ou número; os juízes usam 1 e 0."""
     return valor if isinstance(valor, str) else int(valor)

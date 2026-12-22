@@ -76,6 +76,12 @@ def test_referencia_do_claude_cobre_a_selecao_e_nao_usa_nome_humano():
         gravar_referencia.montar_scores(ref, {"outro"})
 
 
+def test_nome_da_rodada_separa_modelos_e_volta_pelo_ponto():
+    nome = comum.nome_da_rodada("postura_seguranca", "v1", "gpt-5.4-mini", "dev")
+    assert nome.split(".") == ["postura_seguranca", "v1", "gpt-5-4-mini", "dev"]
+    assert nome != comum.nome_da_rodada("postura_seguranca", "v1", "claude-sonnet-5-5", "dev")
+
+
 TURNO = {"trace_id": "t1", "persona": "p", "barco": "B", "data_hoje": "2027-01-15", "mensagem": "oi", "resposta": "olá", "tool_calls": []}
 
 
@@ -87,7 +93,7 @@ def test_avaliar_item_so_grava_score_com_veredito_valido(monkeypatch, texto, val
     linha = rodar_juiz.avaliar_item(Juiz("fidelidade_aos_dados", llm=llm), TURNO, "r1")
     assert linha["valor"] == valor and bool(linha["erro"]) == (valor is None)
     assert [(g["name"], g["score_id"], g["comment"]) for g in gravados] == (
-        [("juiz_fidelidade_aos_dados", "t1-juiz_fidelidade_aos_dados", "[v1] ok")] if valor else [])
+        [("juiz_fidelidade_aos_dados", "t1-juiz_fidelidade_aos_dados", "[v1 · falso] ok")] if valor else [])
 
 
 def test_fila_e_configs_sao_criadas_uma_vez_so():

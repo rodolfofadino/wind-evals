@@ -23,7 +23,8 @@ Pares = list[tuple[Any, Any]]  # (referência, juiz)
 ORIGEM = {
     "humano": "Referência: anotação humana, feita na fila do Langfuse.",
     "claude": "Referência: anotação do Claude, sem revisão humana. Os números medem a concordância entre dois modelos "
-              "e não provam que o juiz acerta como uma pessoa.",
+              "e não provam que o juiz acerta como uma pessoa. Juiz da Anthropic é da mesma família de quem anotou: "
+              "parte da concordância pode vir de vieses em comum, então a comparação com juízes de outros provedores não é neutra.",
 }
 
 
@@ -109,11 +110,11 @@ def montar_relatorio(referencia: str) -> str:
     partes = ["# Calibração dos juízes",
               "Gerado por `python -m evals.calibration.concordancia`. Não edite à mão: a próxima rodada sobrescreve.", ORIGEM[referencia]]
     for juiz in JUIZES:
-        versoes = sorted({a.name.split(".")[1] for a in RODADAS.glob(f"{juiz}.*.jsonl")}, key=lambda v: (len(v), v))
-        for versao in versoes:
-            partes.append(f"## {juiz} · {versao}")
+        rodadas = sorted({tuple(a.name.split(".")[1:3]) for a in RODADAS.glob(f"{juiz}.*.jsonl")}, key=lambda r: (len(r[0]), r))
+        for versao, modelo in rodadas:
+            partes.append(f"## {juiz} · {versao} · {modelo}")
             for conjunto in CONJUNTOS:
-                arquivo = RODADAS / f"{juiz}.{versao}.{conjunto}.jsonl"
+                arquivo = RODADAS / f"{juiz}.{versao}.{modelo}.{conjunto}.jsonl"
                 if not arquivo.exists():
                     continue
                 linhas = [json.loads(x) for x in arquivo.read_text().splitlines()]

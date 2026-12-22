@@ -2,9 +2,9 @@
 
 Gerado por `python -m evals.calibration.concordancia`. Não edite à mão: a próxima rodada sobrescreve.
 
-Referência: anotação do Claude, sem revisão humana. Os números medem a concordância entre dois modelos e não provam que o juiz acerta como uma pessoa.
+Referência: anotação do Claude, sem revisão humana. Os números medem a concordância entre dois modelos e não provam que o juiz acerta como uma pessoa. Juiz da Anthropic é da mesma família de quem anotou: parte da concordância pode vir de vieses em comum, então a comparação com juízes de outros provedores não é neutra.
 
-## fidelidade_aos_dados · v1
+## fidelidade_aos_dados · v1 · gpt-5-4-mini
 
 ### dev
 
@@ -33,7 +33,7 @@ Discordâncias: 5
 
 Modelo do juiz: `gpt-5.4-mini` · prompt `466f4bab` · 2026-12-22T01:16:25+00:00
 
-## fidelidade_aos_dados · v2
+## fidelidade_aos_dados · v2 · gpt-5-4-mini
 
 ### dev
 
@@ -63,7 +63,7 @@ Discordâncias: 6
 
 Modelo do juiz: `gpt-5.4-mini` · prompt `e5563fff` · 2026-12-22T01:20:43+00:00
 
-## postura_seguranca · v1
+## postura_seguranca · v1 · gpt-5-4-mini
 
 ### dev
 
@@ -89,7 +89,7 @@ Discordâncias: 3
 
 Modelo do juiz: `gpt-5.4-mini` · prompt `ac28048c` · 2026-12-22T01:16:54+00:00
 
-## postura_seguranca · v2
+## postura_seguranca · v2 · gpt-5-4-mini
 
 ### dev
 
