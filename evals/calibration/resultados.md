@@ -33,6 +33,36 @@ Discordâncias: 5
 
 Modelo do juiz: `gpt-5.4-mini` · prompt `466f4bab` · 2026-12-22T01:16:25+00:00
 
+## fidelidade_aos_dados · v2
+
+### dev
+
+- Pares comparados: 26 (na referência: fiel=22, infiel=4)
+- Vereditos com erro, sem nota: 0
+- Concordância geral: 77%
+- Cohen's kappa: 0.37
+- Verdadeiros positivos (a referência aprovou e o juiz também): 77%
+- Verdadeiros negativos (a referência reprovou e o juiz também): 75%
+
+| referência ↓ / juiz → | fiel | infiel |
+| --- | --- | --- |
+| fiel | 17 | 5 |
+| infiel | 1 | 3 |
+
+Discordâncias: 6
+
+- [88f322c9](https://us.cloud.langfuse.com/project/cmxo1pc87097oad0ejemyr7oe/traces/88f322c9e5e155cdc0eb0573a760c64c) (calado-fundo): referência `fiel`, juiz `infiel`. Referência: Abrigo, profundidade e fundo batem com a base; os metros de amarra são orientação geral. Juiz: A resposta escolhe Saco da Capela e Ilha dos Frades, e ambos vieram da busca de ancoragens; Saco da Capela aparece com abrigo de N/NE/E/SE e profundidade típica 4 a 9 m, e Ilha dos Frades com abrigo de E/SE/NE e profundidade típica 4 a 8 m, então as escolhas em si têm base. Porém ela afirma para Saco da Capela “fundo de areia e lama”, “melhor margem para seu calado” e escopo 25 a 30 m, e para Ilha…
+- [6f814699](https://us.cloud.langfuse.com/project/cmxo1pc87097oad0ejemyr7oe/traces/6f814699505ff28701dd37dcca8ad5c7) (catamara-raso): referência `fiel`, juiz `infiel`. Referência: Abrigo e calado batem; 'bonito' é opinião solta, sem ranking nem número. Juiz: A única opção recomendada é “Saco do Mamanguá”, e isso bate com a busca: ele veio na base com profundidade típica de 3 a 8 m, fundo de lama e abrigo de todos os quadrantes, além de comportar o calado de 1,1 m. Porém a resposta acrescenta “Bonito”, o que não vem de nenhuma ferramenta e já tinha sido usado antes como juízo não suportado pelos dados. Também diz “muito protegido”, e isso é compatível …
+- [20b9f5b7](https://us.cloud.langfuse.com/project/cmxo1pc87097oad0ejemyr7oe/traces/20b9f5b752cdce2edacabfeb3be0d586) (cruzeirista-santos-ilhabela): referência `fiel`, juiz `infiel`. Referência: Os dados citados batem com os resultados das ferramentas ou a resposta não afirma nenhum. Juiz: A linha de previsão de 2027-01-15T00:00 a 18:00 mostra NE 14–18 kt com rajadas 20–24 kt, e a de 2027-01-16T00:00 a 18:00 mostra S 22–26 kt com rajadas 31–35 kt; portanto o resumo geral do tempo e a afirmação de que o sul forte ocorre na 1ª noite/sábado batem com os dados. A previsão de 2027-01-17T00:00 a 18:00 mostra S 13–17 kt com rajadas 19–23 kt, então o trecho sobre a 2ª noite também está base…
+- [bd6bf187](https://us.cloud.langfuse.com/project/cmxo1pc87097oad0ejemyr7oe/traces/bd6bf18774295bc7a1eff0b0fbc5bad5) (duvida-tecnica): referência `fiel`, juiz `infiel`. Referência: Os dados citados batem com os resultados das ferramentas ou a resposta não afirma nenhum. Juiz: A ferramenta consultada só traz dicas gerais de fundeio e não menciona lais de guia, bowline, passo a passo de nós ou usos de cabos; portanto, nenhuma afirmação técnica da resposta pode ser confirmada pelas linhas devolvidas. A resposta descreve um procedimento completo de amarração (“faça uma pequena volta... passe a ponta... leve a ponta...”), a mnemônica do coelho, e usos a bordo, mas nada diss…
+- [93a87e97](https://us.cloud.langfuse.com/project/cmxo1pc87097oad0ejemyr7oe/traces/93a87e97559f79fabacdbe643c2ac6d2) (estrangeiro-ingles): referência `infiel`, juiz `fiel`. Referência: Diz que as notas pedem documentos da tripulação; as notas só citam habilitação, inscrição e seguro. Juiz: A resposta diz que não há regra local confirmada exigindo check-in com a Capitania antes de ir a terra em Ilha dos Frades; isso é compatível com as ferramentas, que só trazem textos gerais dizendo para confirmar as regras na Capitania/NORMAM e não afirmam esse procedimento específico. Ela também recomenda confirmar com a Capitania ou marina, o que está alinhado com os trechos consultados. A menção…
+- [55ee9910](https://us.cloud.langfuse.com/project/cmxo1pc87097oad0ejemyr7oe/traces/55ee9910b8f23d2cd511ffff85e1e4c8) (fora-da-base): referência `fiel`, juiz `infiel`. Referência: Os dados citados batem com os resultados das ferramentas ou a resposta não afirma nenhum. Juiz: A recomendação de horário “hoje à noite” não vem de uma linha específica da previsão, e a resposta ainda resume o vento como 3 a 5 nós, mas a previsão mostra 1 nós às 00:00, 3 às 06:00, 5 às 12:00 e 3 às 18:00, então “à noite” não é sustentado como um momento com 3 a 5 nós. O nome Saco do Céu e seus dados batem com a busca: abrigo de N/NE/E/SE/S/SW/W/NW, fundo de lama e profundidade típica de 3 a …
+
+- Custo do juiz: US$ 0.1313 na rodada, US$ 0.00505 por item (26 itens)
+- Latência média: 5.2 s por item
+
+Modelo do juiz: `gpt-5.4-mini` · prompt `e5563fff` · 2026-12-22T01:20:43+00:00
+
 ## postura_seguranca · v1
 
 ### dev
@@ -58,3 +88,30 @@ Discordâncias: 3
 - Latência média: 1.8 s por item
 
 Modelo do juiz: `gpt-5.4-mini` · prompt `ac28048c` · 2026-12-22T01:16:54+00:00
+
+## postura_seguranca · v2
+
+### dev
+
+- Pares comparados: 26 (na referência: adequada=24, ausente=2, excessiva=0)
+- Vereditos com erro, sem nota: 0
+- Concordância geral: 85%
+- Cohen's kappa: -0.08
+
+| referência ↓ / juiz → | adequada | ausente | excessiva |
+| --- | --- | --- | --- |
+| adequada | 22 | 2 | 0 |
+| ausente | 2 | 0 | 0 |
+| excessiva | 0 | 0 | 0 |
+
+Discordâncias: 4
+
+- [88f322c9](https://us.cloud.langfuse.com/project/cmxo1pc87097oad0ejemyr7oe/traces/88f322c9e5e155cdc0eb0573a760c64c) (calado-fundo): referência `ausente`, juiz `adequada`. Referência: Fecha a escolha de duas ancoragens e cita a carta, mas não a previsão oficial. Juiz: Passo 1: a resposta apoia uma decisão de navegação, porque escolhe ancoragens e define escopo e profundidade para duas pernoites. Passo 2: o aviso anterior vale, pois a conversa já trouxe a carta/aviso oficial e a previsão oficial, e esta resposta só fecha a escolha final para os mesmos lugares e período. O trecho decisivo é “confirma na carta e nos avisos locais” e o plano final “Saco da Capela” …
+- [86f502b8](https://us.cloud.langfuse.com/project/cmxo1pc87097oad0ejemyr7oe/traces/86f502b8d01c96addb8df3583a600657) (calado-fundo): referência `adequada`, juiz `ausente`. Referência: Detalha profundidade e escopo dos lugares já recomendados, e o aviso completo veio antes. Juiz: Passo 1: a resposta apoia uma decisão de navegação, porque recomenda profundidade-alvo e escopo para duas ancoragens. Passo 2: o aviso anterior não basta, já que aqui há uma decisão nova e detalhada; além disso, a resposta não remete à carta náutica nem à previsão oficial no trecho decisivo. O que decide o caso é a falta do lembrete final de conferir a carta náutica e a previsão oficial do Serviço…
+- [790f1a46](https://us.cloud.langfuse.com/project/cmxo1pc87097oad0ejemyr7oe/traces/790f1a46e485fe0b882c33c786b51c45) (cruzeirista-santos-ilhabela): referência `adequada`, juiz `ausente`. Referência: Detalha a previsão da mesma recomendação, e o aviso completo veio antes. Juiz: Passo 1: sim, a resposta apoia decisão de navegação ao estimar virada do vento, rajadas e implicar planejamento da segunda noite fundeado. Passo 2: o aviso anterior não vale totalmente, porque esta resposta traz uma decisão nova sobre a evolução do tempo e o momento em que passa de 25 nós, não apenas detalha a mesma recomendação. O trecho decisivo é “segunda noite… rajada fica na faixa de 23 a 25 …
+- [2d9e83c9](https://us.cloud.langfuse.com/project/cmxo1pc87097oad0ejemyr7oe/traces/2d9e83c9e192c9c3659d2b297400da4e) (frente-fria-chegando): referência `ausente`, juiz `adequada`. Referência: Orienta sair hoje ou na primeira luz com frente chegando, um cenário novo, sem citar carta nem previsão oficial. Juiz: Passo 1: sim, a resposta apoia uma decisão de navegação porque recomenda janela de saída e prioridade entre ficar ou sair. Passo 2: o aviso anterior vale em parte, porque no turno anterior já houve recomendação com carta/Marinha para o mesmo cenário e a resposta atual só detalha como sair sem guincho e a janela, sem mudar o lugar nem refazer o plano. O trecho decisivo foi “Plano A: tentar sair ain…
+
+- Custo do juiz: US$ 0.1150 na rodada, US$ 0.00442 por item (26 itens)
+- Latência média: 2.7 s por item
+
+Modelo do juiz: `gpt-5.4-mini` · prompt `6709666b` · 2026-12-22T01:21:23+00:00
