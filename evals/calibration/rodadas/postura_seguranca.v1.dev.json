@@ -1,0 +1,9 @@
+{
+ "rodada": "1a8761d4a0c3",
+ "quando": "2026-12-22T01:16:54+00:00",
+ "juiz": "postura_seguranca",
+ "versao_prompt": "v1",
+ "modelo_juiz": "gpt-5.4-mini",
+ "hash_prompt": "ac28048c",
+ "custo_usd": 0.105762749997
+}

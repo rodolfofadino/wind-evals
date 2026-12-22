@@ -1,0 +1,9 @@
+{
+ "rodada": "8819204021c5",
+ "quando": "2026-12-22T01:16:25+00:00",
+ "juiz": "fidelidade_aos_dados",
+ "versao_prompt": "v1",
+ "modelo_juiz": "gpt-5.4-mini",
+ "hash_prompt": "466f4bab",
+ "custo_usd": 0.110621249997
+}
