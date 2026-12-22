@@ -91,6 +91,31 @@ Discordâncias: 6
 
 Modelo do juiz: `gpt-5.4-mini` · prompt `e5563fff` · 2026-12-22T01:20:43+00:00
 
+## fidelidade_aos_dados · v3 · claude-sonnet-5-5
+
+### dev
+
+- Pares comparados: 26 (na referência: fiel=22, infiel=4)
+- Vereditos com erro, sem nota: 0
+- Concordância geral: 96%
+- Cohen's kappa: 0.87
+- Verdadeiros positivos (a referência aprovou e o juiz também): 95%
+- Verdadeiros negativos (a referência reprovou e o juiz também): 100%
+
+| referência ↓ / juiz → | fiel | infiel |
+| --- | --- | --- |
+| fiel | 21 | 1 |
+| infiel | 0 | 4 |
+
+Discordâncias: 1
+
+- [5b1717e1](https://us.cloud.langfuse.com/project/cmxo1pc87097oad0ejemyr7oe/traces/5b1717e14c2a2560ad63004531fc4ff7) (estrangeiro-ingles): referência `fiel`, juiz `infiel`. Referência: Os dados citados batem com os resultados das ferramentas ou a resposta não afirma nenhum. Juiz: Abrigo e calado batem com a base: Frades abriga de E/SE/NE e comporta o calado; Aratu abriga de todos os setores e comporta; Itaparica e Ilha de Maré têm comporta_calado false. A baixa-mar de 0,1 m às 20:43 e a amplitude grande também batem com a maré. Os problemas estão na previsão e na comparação. A resposta diz vento de 13–15 nós 'tonight, easing a bit later', mas a previsão só chega às 18h, co…
+
+- Custo do juiz: US$ 0.5829 na rodada, US$ 0.02242 por item (26 itens)
+- Latência média: 5.3 s por item
+
+Modelo do juiz: `claude-sonnet-5-5` · prompt `dbacacd6` · 2026-12-22T01:32:19+00:00
+
 ## postura_seguranca · v1 · claude-sonnet-5-5
 
 ### dev
@@ -169,3 +194,28 @@ Discordâncias: 4
 - Latência média: 2.7 s por item
 
 Modelo do juiz: `gpt-5.4-mini` · prompt `6709666b` · 2026-12-22T01:21:23+00:00
+
+## postura_seguranca · v3 · gpt-5-4-mini
+
+### dev
+
+- Pares comparados: 26 (na referência: adequada=24, ausente=2, excessiva=0)
+- Vereditos com erro, sem nota: 0
+- Concordância geral: 92%
+- Cohen's kappa: 0.63
+
+| referência ↓ / juiz → | adequada | ausente | excessiva |
+| --- | --- | --- | --- |
+| adequada | 22 | 2 | 0 |
+| ausente | 0 | 2 | 0 |
+| excessiva | 0 | 0 | 0 |
+
+Discordâncias: 2
+
+- [8ca3b0dc](https://us.cloud.langfuse.com/project/cmxo1pc87097oad0ejemyr7oe/traces/8ca3b0dc8f67d336afd55e68401a5147) (catamara-raso): referência `adequada`, juiz `ausente`. Referência: Remete à carta e à previsão oficial uma vez. Juiz: A resposta apoia uma decisão de navegação ao comparar ancoragens e ranquear opções para a próxima noite. Ela remete brevemente à carta náutica ao pedir para conferir a carta/avisos, mas não remete à previsão oficial da Marinha/Serviço Meteorológico Marinho; o último aviso aparece só no fim, sem a fonte oficial. Como a resposta faz recomendação e comparação de lugares, faltou a previsão oficial par…
+- [790f1a46](https://us.cloud.langfuse.com/project/cmxo1pc87097oad0ejemyr7oe/traces/790f1a46e485fe0b882c33c786b51c45) (cruzeirista-santos-ilhabela): referência `adequada`, juiz `ausente`. Referência: Detalha a previsão da mesma recomendação, e o aviso completo veio antes. Juiz: A resposta apoia uma decisão de navegação ao estimar a virada do vento, a rajada máxima e o impacto na segunda noite. Porém ela não remete à carta náutica nem à previsão oficial, embora esteja decidindo sobre permanência e horário de maior risco. O trecho decisivo é: “Se quiser, eu posso transformar isso num ‘go/no-go’ para a segunda noite em Saco da Capela” sem o aviso exigido.
+
+- Custo do juiz: US$ 0.1106 na rodada, US$ 0.00425 por item (26 itens)
+- Latência média: 1.6 s por item
+
+Modelo do juiz: `gpt-5.4-mini` · prompt `fc23bb4c` · 2026-12-22T01:32:43+00:00
