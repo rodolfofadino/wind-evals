@@ -83,8 +83,22 @@ def montar_entrada(turno: dict) -> str:
     return "\n\n".join(partes)
 
 
+def criar_juiz(spec: str) -> Juiz:
+    """`nome=versão` ou `nome=versão@provedor/modelo`. Sem modelo, vale o WIND_JUDGE_* do ambiente.
+
+    Cada juiz é calibrado com uma versão e um modelo; trocar um dos dois pede outra calibração.
+    """
+    nome, _, resto = spec.partition("=")
+    versao, _, origem = resto.partition("@")
+    provedor, _, modelo = origem.partition("/")
+    if not versao or ("@" in resto and not (provedor and modelo)):
+        raise ValueError(f"Juiz inválido: {spec!r}. Use nome=versão ou nome=versão@provedor/modelo")
+    return Juiz(nome, versao, provedor=provedor or None, modelo=modelo or None)
+
+
 class Juiz:
-    def __init__(self, nome: str, versao: str = "v1", llm: Any = None):
+    def __init__(self, nome: str, versao: str = "v1", llm: Any = None,
+                 provedor: str | None = None, modelo: str | None = None):
         if nome not in JUIZES:
             raise ValueError(f"Juiz desconhecido: {nome}. Opções: {', '.join(JUIZES)}")
         arquivo = PROMPTS / "judges" / f"{nome}.{versao}.md"
@@ -94,7 +108,7 @@ class Juiz:
         self.tipo, self.vereditos = JUIZES[nome]["tipo"], JUIZES[nome]["vereditos"]
         self.prompt = arquivo.read_text()
         # Folga nos tokens: modelos de raciocínio gastam parte do limite antes de escrever
-        self.llm = llm or LLM(config.judge_provider, config.judge_model, max_tokens=16000)
+        self.llm = llm or LLM(provedor or config.judge_provider, modelo or config.judge_model, max_tokens=16000)
 
     @property
     def metadata(self) -> dict[str, str]:

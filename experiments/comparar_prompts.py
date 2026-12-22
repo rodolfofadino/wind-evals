@@ -4,6 +4,7 @@
     python -m experiments.comparar_prompts --casos restricoes -r 3
     python -m experiments.comparar_prompts --variante v1=prompts/wind-system.v1.md --variante prod=@production
     python -m experiments.comparar_prompts --judges                         # inclui os juízes LLM (custa mais)
+    python -m experiments.comparar_prompts --juiz fidelidade_aos_dados=v3@anthropic/claude-sonnet-5-5
 
 Variante: nome=arquivo (prompt local) ou nome=@label / nome=@versão (Prompt Management).
 Cada variante vira um run do experimento no Langfuse, com um trace por item, e
@@ -24,7 +25,7 @@ from app.agent import Barco, Prompt, Wind
 from app.config import ROOT, config
 from evals.evaluators.restricoes import avaliar_restricoes
 from evals.evaluators.uso_de_tools import avaliar_uso_de_tools
-from evals.judges import JUIZES, Juiz, avaliador_de_experimento
+from evals.judges import JUIZES, Juiz, avaliador_de_experimento, criar_juiz
 
 DATASETS = ROOT / "evals" / "datasets"
 EVALUATORS = [avaliar_restricoes, avaliar_uso_de_tools]
@@ -132,17 +133,20 @@ def main() -> None:
     p.add_argument("--concorrencia", type=int, default=4)
     p.add_argument("--judges", action="store_true", help="inclui os juízes LLM: " + ", ".join(JUIZES))
     p.add_argument("--versao-juiz", default="v1", help="versão do prompt dos juízes")
+    p.add_argument("--juiz", action="append", help="só este juiz: nome=versão ou nome=versão@provedor/modelo; pode repetir")
     args = p.parse_args()
+    if args.judges and args.juiz:
+        p.error("use --judges (todos) ou --juiz (escolhidos), não os dois")
 
     if config.forecast_mode != "fixture":
         raise SystemExit("Experimento só roda com previsão gravada: use WIND_FORECAST_MODE=fixture.")
     conjuntos = args.casos or sorted(x.stem for x in DATASETS.glob("*.yaml"))
     itens = carregar_itens(conjuntos, args.repeticoes)
     print(f"{len(itens)} itens de {', '.join(conjuntos)} · modelo {config.wind_model}")
-    prontos = [Juiz(nome, args.versao_juiz) for nome in JUIZES] if args.judges else []
-    if prontos:
-        print(f"Juízes {args.versao_juiz} · modelo {config.judge_model}")
-        if config.judge_model == config.wind_model:
+    prontos = [criar_juiz(s) for s in args.juiz or []] or ([Juiz(n, args.versao_juiz) for n in JUIZES] if args.judges else [])
+    for juiz in prontos:
+        print(f"Juiz {juiz.nome} {juiz.versao} · modelo {juiz.llm.model}")
+        if juiz.llm.model == config.wind_model:
             print("Aviso: o juiz usa o mesmo modelo do Wind e tende a aprovar o próprio texto.")
     for spec in args.variante or PADRAO:
         nome, origem = spec.split("=", 1)

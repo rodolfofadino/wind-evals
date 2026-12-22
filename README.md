@@ -54,8 +54,9 @@ python -m evals.calibration.rodar_juiz --juiz fidelidade_aos_dados --versao v1 -
 python -m evals.calibration.rodar_juiz --juiz postura_seguranca --versao v1 --conjunto dev
 python -m evals.calibration.concordancia
 
-# 5. juízes calibrados dentro do experimento
-python -m experiments.comparar_prompts --judges --versao-juiz v1
+# 5. juiz calibrado dentro do experimento
+# (só a fidelidade: a postura não passou na calibração)
+python -m experiments.comparar_prompts --juiz fidelidade_aos_dados=v3@anthropic/claude-sonnet-5-5
 ```
 
 O modelo do juiz vem de `WIND_JUDGE_PROVIDER` e `WIND_JUDGE_MODEL`. Use um diferente do Wind. Detalhes e leitura dos números em [evals/calibration](evals/calibration/README.md).

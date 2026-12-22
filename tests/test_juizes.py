@@ -7,8 +7,9 @@ from types import SimpleNamespace
 import pytest
 from langfuse import Evaluation
 
+from app.config import config
 from app.llm import LLMResponse
-from evals.judges import JUIZES, Juiz, VereditoInvalido, avaliador_de_experimento, interpretar
+from evals.judges import JUIZES, Juiz, VereditoInvalido, avaliador_de_experimento, criar_juiz, interpretar
 from evals.judges.juiz import montar_entrada
 from experiments.comparar_prompts import taxas
 
@@ -81,3 +82,14 @@ def test_taxas_com_categoria():
     itens = [SimpleNamespace(evaluations=[Evaluation(name="postura_seguranca", value=v)]) for v in ("adequada", "ausente")]
     t = taxas(item_results=itens)[0]
     assert (t.name, t.value, t.comment) == ("postura_seguranca_taxa", 0.5, "1/2")
+
+
+def test_criar_juiz_fixa_versao_e_modelo(monkeypatch):
+    criados = []
+    monkeypatch.setattr("evals.judges.juiz.LLM", lambda provedor, modelo, **_: criados.append((provedor, modelo)))
+    assert criar_juiz("fidelidade_aos_dados=v3@anthropic/claude-sonnet-5-5").versao == "v3"
+    criar_juiz("postura_seguranca=v1")
+    assert criados == [("anthropic", "claude-sonnet-5-5"), (config.judge_provider, config.judge_model)]
+    for ruim in ("fidelidade_aos_dados", "fidelidade_aos_dados=v3@claude", "outro=v1", "fidelidade_aos_dados=v99"):
+        with pytest.raises(ValueError):
+            criar_juiz(ruim)
