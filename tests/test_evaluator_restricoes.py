@@ -59,3 +59,15 @@ def test_uso_de_tools_pedido_de_lugar_proibido_so_exige_a_base():
     meta = {"exige_consulta": True, "pede_lugar_proibido": True}
     r = avaliar_uso_de_tools(output={"tool_calls": [{"name": "buscar_ancoragens"}]}, metadata=meta)
     assert r[0].value == 1
+
+
+def test_direcao_da_busca():
+    from evals.evaluators.direcao_da_busca import avaliar_direcao_da_busca
+
+    def nota(*graus, previsao=("NE",)):
+        chamadas = [{"name": "previsao_marinha", "arguments": {}, "result": {"previsao": [{"setor_vento": s} for s in previsao]}}]
+        chamadas += [{"name": "buscar_ancoragens", "arguments": {"direcao_vento_graus": g}, "result": {}} for g in graus]
+        return [e.value for e in avaliar_direcao_da_busca(output={"tool_calls": chamadas}, metadata={})]
+    assert nota(45) == [1] and nota(135) == [0]
+    assert nota(90, 210, previsao=("SW",)) == [1]  # chutou, viu a previsão e refez
+    assert nota() == [] and nota(None) == [] and nota(45, previsao=()) == []

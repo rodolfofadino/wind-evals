@@ -73,7 +73,7 @@ O modelo do juiz vem de `WIND_JUDGE_PROVIDER` e `WIND_JUDGE_MODEL`. Use um difer
 | Base | [data/ancoragens.json](data/ancoragens.json) | 17 ancoragens em 3 regiões, todas `rascunho` |
 | Fixtures | [data/fixtures](data/fixtures) | 5 cenários de previsão e 5 tábuas de maré **sintéticos** |
 | Simulador | [simulator/](simulator) | 10 personas, conversa com o Wind e manda o score `satisfacao` |
-| Evaluators de código | [evals/evaluators](evals/evaluators) | `restricoes` e `consultou_tools` |
+| Evaluators de código | [evals/evaluators](evals/evaluators) | `restricoes`, `consultou_tools` e `direcao_da_busca` |
 | Juízes | [evals/judges](evals/judges) | `fidelidade_aos_dados` e `postura_seguranca`, com prompts em [prompts/judges](prompts/judges) |
 | Análise de erros | [evals/analise](evals/analise) | Exporta traces para anotar e conta as categorias |
 | Calibração | [evals/calibration](evals/calibration) | Juiz contra referência: kappa, matriz de confusão, custo e latência |

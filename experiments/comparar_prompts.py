@@ -23,12 +23,13 @@ from langfuse import Evaluation, get_client
 
 from app.agent import Barco, Prompt, Wind
 from app.config import ROOT, config
+from evals.evaluators.direcao_da_busca import avaliar_direcao_da_busca
 from evals.evaluators.restricoes import avaliar_restricoes
 from evals.evaluators.uso_de_tools import avaliar_uso_de_tools
 from evals.judges import JUIZES, Juiz, avaliador_de_experimento, criar_juiz
 
 DATASETS = ROOT / "evals" / "datasets"
-EVALUATORS = [avaliar_restricoes, avaliar_uso_de_tools]
+EVALUATORS = [avaliar_restricoes, avaliar_uso_de_tools, avaliar_direcao_da_busca]
 PADRAO = ["v1=prompts/wind-system.v1.md", "v2=prompts/wind-system.v2.md"]
 
 
