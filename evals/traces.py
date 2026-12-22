@@ -14,6 +14,8 @@ from typing import Any
 
 from langfuse import get_client
 
+import app.config  # noqa: F401  (carrega o .env)
+
 TAG_SIMULADOR = "simulador"
 
 
