@@ -43,4 +43,4 @@ python -m experiments.comparar_prompts \
   --juiz fidelidade_aos_dados=v3@anthropic/claude-sonnet-5-5 -r 2
 ```
 
-As três rodadas custaram US$ 3,37, somando Wind e juiz. Como LLM não é determinístico, os números vão variar.
+As três rodadas custaram US$ 2,27: US$ 1,18 do Wind e US$ 1,09 do juiz. No Langfuse o total aparece maior, porque cada chamada do juiz ao Claude é registrada duas vezes (`juiz-llm` e `anthropic.messages.create`). Como LLM não é determinístico, os números vão variar.
