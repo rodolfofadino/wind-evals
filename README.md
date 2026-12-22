@@ -59,7 +59,7 @@ python -m evals.calibration.concordancia
 python -m experiments.comparar_prompts --juiz fidelidade_aos_dados=v3@anthropic/claude-sonnet-5-5
 ```
 
-O modelo do juiz vem de `WIND_JUDGE_PROVIDER` e `WIND_JUDGE_MODEL`. Use um diferente do Wind. Detalhes e leitura dos números em [evals/calibration](evals/calibration/README.md).
+O modelo do juiz vem de `WIND_JUDGE_PROVIDER` e `WIND_JUDGE_MODEL`. Use um diferente do Wind. Detalhes e leitura dos números em [evals/calibration](evals/calibration/README.md). O resultado da comparação dos prompts está em [experiments/resultados-prompts.md](experiments/resultados-prompts.md).
 
 ## Como está montado
 
