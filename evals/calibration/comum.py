@@ -1,4 +1,4 @@
-"""O que os scripts de calibração compartilham: a seleção salva e as notas humanas."""
+"""O que os scripts de calibração compartilham: a seleção salva e as notas de referência."""
 
 from __future__ import annotations
 
@@ -15,8 +15,12 @@ SELECAO = PASTA / "selecao.json"
 RODADAS = PASTA / "rodadas"  # vai para o git: resultados.md é refeito a partir daqui
 CONJUNTOS = ("dev", "teste")
 
-# juiz -> score config que a pessoa preenche na fila
-HUMANOS = {"fidelidade_aos_dados": "humano_fidelidade", "postura_seguranca": "humano_postura"}
+# quem anotou -> juiz -> nome do score. `humano` é preenchido na fila; `claude` vem de gravar_referencia
+REFERENCIAS = {
+    "humano": {"fidelidade_aos_dados": "humano_fidelidade", "postura_seguranca": "humano_postura"},
+    "claude": {"fidelidade_aos_dados": "referencia_claude_fidelidade", "postura_seguranca": "referencia_claude_postura"},
+}
+REFERENCIA_PADRAO = "claude"
 
 
 def carregar_selecao(conjunto: str | None = None) -> list[dict]:
@@ -31,13 +35,13 @@ def normalizar_valor(valor: Any) -> int | str:
     return valor if isinstance(valor, str) else int(valor)
 
 
-def ler_humanos(juiz: str, trace_ids: list[str]) -> dict[str, dict]:
+def ler_referencia(juiz: str, trace_ids: list[str], referencia: str = REFERENCIA_PADRAO) -> dict[str, dict]:
     """trace_id -> {valor, comentario}. Se houver mais de uma anotação, vale a mais recente."""
     notas: dict[str, dict] = {}
     for i in range(0, len(trace_ids), 50):
         cursor = None
         while True:
-            pagina = get_client().api.scores.get_many(name=HUMANOS[juiz], trace_id=",".join(trace_ids[i:i + 50]),
+            pagina = get_client().api.scores.get_many(name=REFERENCIAS[referencia][juiz], trace_id=",".join(trace_ids[i:i + 50]),
                                                       fields="details,subject", limit=100, cursor=cursor)
             for s in pagina.data:
                 trace_id = getattr(s.subject, "trace_id", None) or s.subject.id

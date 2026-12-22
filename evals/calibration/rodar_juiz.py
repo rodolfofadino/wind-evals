@@ -2,7 +2,7 @@
 
     python -m evals.calibration.rodar_juiz --juiz fidelidade_aos_dados --versao v1 --conjunto dev
 
-Existe para comparar o juiz com a pessoa no mesmo trace. Só avalia trace já anotado:
+Existe para comparar o juiz com a referência no mesmo trace. Só avalia trace já anotado:
 a nota do juiz apareceria na tela e influenciaria a anotação. No Langfuse fica uma
 nota por trace e juiz, e a versão nova substitui a anterior; o histórico por versão
 está em evals/calibration/rodadas.
@@ -19,7 +19,7 @@ from datetime import datetime, timezone
 from langfuse import get_client, propagate_attributes
 
 from app.config import config
-from evals.calibration.comum import CONJUNTOS, HUMANOS, RODADAS, carregar_selecao, custo_da_rodada, ler_humanos
+from evals.calibration.comum import CONJUNTOS, REFERENCIA_PADRAO, REFERENCIAS, RODADAS, carregar_selecao, custo_da_rodada, ler_referencia
 from evals.judges import JUIZES, Juiz, VereditoInvalido
 from evals.traces import buscar_turnos
 
@@ -46,6 +46,7 @@ def main() -> None:
     p.add_argument("--juiz", required=True, choices=list(JUIZES))
     p.add_argument("--versao", required=True, help="v1, v2...")
     p.add_argument("--conjunto", required=True, choices=CONJUNTOS)
+    p.add_argument("--referencia", choices=list(REFERENCIAS), default=REFERENCIA_PADRAO, help="quem anotou os traces")
     p.add_argument("--concorrencia", type=int, default=4)
     args = p.parse_args()
 
@@ -53,11 +54,12 @@ def main() -> None:
     if config.judge_model == config.wind_model:
         print("Aviso: o juiz usa o mesmo modelo do Wind e tende a aprovar o próprio texto.")
     ids = [i["trace_id"] for i in carregar_selecao(args.conjunto)]
-    anotados = ler_humanos(args.juiz, ids)
+    nome_ref = REFERENCIAS[args.referencia][args.juiz]
+    anotados = ler_referencia(args.juiz, ids, args.referencia)
     if not anotados:
-        raise SystemExit(f"Nenhum trace do conjunto {args.conjunto} tem {HUMANOS[args.juiz]}. Anote antes de rodar o juiz.")
+        raise SystemExit(f"Nenhum trace do conjunto {args.conjunto} tem {nome_ref}. Anote antes de rodar o juiz.")
     if len(anotados) < len(ids):
-        print(f"Aviso: {len(ids) - len(anotados)} de {len(ids)} traces ainda sem {HUMANOS[args.juiz]} ficam de fora.")
+        print(f"Aviso: {len(ids) - len(anotados)} de {len(ids)} traces ainda sem {nome_ref} ficam de fora.")
     if args.conjunto == "teste" and (antes := sorted(RODADAS.glob(f"{args.juiz}.*.teste.jsonl"))):
         print(f"Aviso: o teste já foi usado ({', '.join(a.name for a in antes)}). Ajustar o prompt depois disso invalida a medida.")
 
@@ -81,7 +83,7 @@ def main() -> None:
     print(f"{len(linhas) - len(erros)} avaliados, {len(erros)} com erro (sem nota) em rodadas/{base}.jsonl")
     for x in erros:
         print(f"  ! {x['trace_id']}: {x['erro'][:160]}")
-    print("Agora: python -m evals.calibration.concordancia")
+    print(f"Agora: python -m evals.calibration.concordancia --referencia {args.referencia}")
 
 
 if __name__ == "__main__":

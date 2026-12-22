@@ -35,19 +35,19 @@ python -m simulator.run -n 100 --paralelo 6
 
 ### Post 2: LLM-as-a-judge e calibração
 
-O juiz só vale como métrica depois de concordar com uma pessoa. A ordem importa: anote antes de ver a nota do juiz.
+O juiz só vale como métrica depois de concordar com uma referência confiável, de preferência uma pessoa do domínio. Neste estudo a análise de erros e a referência foram anotadas pelo Claude, sem revisão humana. A ordem importa: a anotação vem antes da nota do juiz.
 
 ```bash
 # 1. conversas novas (as antigas não têm o resultado das tools no trace)
 SIM_MODEL=gpt-5.4-mini python -m simulator.run -n 100 --paralelo 4
 
-# 2. análise de erros: exporta, você anota evals/analise/anotacoes.md, conta
+# 2. análise de erros: exporta, anota evals/analise/anotacoes.md, conta
 python -m evals.analise.exportar_traces -n 50
 python -m evals.analise.contar
 
-# 3. calibração: escolhe os traces, cria a fila, você anota no Langfuse
+# 3. calibração: escolhe os traces e grava a referência (para anotação humana, use criar_fila)
 python -m evals.calibration.selecionar -n 45
-python -m evals.calibration.criar_fila
+python -m evals.calibration.gravar_referencia
 
 # 4. juiz no dev, leitura das discordâncias, novo prompt, de novo; o teste só no fim
 python -m evals.calibration.rodar_juiz --juiz fidelidade_aos_dados --versao v1 --conjunto dev
@@ -75,7 +75,7 @@ O modelo do juiz vem de `WIND_JUDGE_PROVIDER` e `WIND_JUDGE_MODEL`. Use um difer
 | Evaluators de código | [evals/evaluators](evals/evaluators) | `restricoes` e `consultou_tools` |
 | Juízes | [evals/judges](evals/judges) | `fidelidade_aos_dados` e `postura_seguranca`, com prompts em [prompts/judges](prompts/judges) |
 | Análise de erros | [evals/analise](evals/analise) | Exporta traces para anotar e conta as categorias |
-| Calibração | [evals/calibration](evals/calibration) | Juiz contra pessoa: kappa, matriz de confusão, custo e latência |
+| Calibração | [evals/calibration](evals/calibration) | Juiz contra referência: kappa, matriz de confusão, custo e latência |
 
 ### Previsão gravada x ao vivo
 

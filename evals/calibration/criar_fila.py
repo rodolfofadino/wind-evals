@@ -14,7 +14,7 @@ from typing import Any
 from langfuse import get_client
 from langfuse.api import AnnotationQueueObjectType, ConfigCategory, ScoreConfigDataType
 
-from evals.calibration.comum import HUMANOS, carregar_selecao
+from evals.calibration.comum import REFERENCIAS, carregar_selecao
 from evals.judges import JUIZES
 
 FILA = "calibracao-juizes"
@@ -37,7 +37,7 @@ def _todos(listar) -> list[Any]:
 def garantir_configs(api: Any) -> list[str]:
     existentes = {c.name: c for c in _todos(api.score_configs.get) if not c.is_archived}
     ids = []
-    for juiz, nome in HUMANOS.items():
+    for juiz, nome in REFERENCIAS["humano"].items():
         tipo = ScoreConfigDataType(JUIZES[juiz]["tipo"])
         config = existentes.get(nome)
         if config is None:

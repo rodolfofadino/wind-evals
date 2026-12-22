@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
+import json
 from collections import Counter
 from types import SimpleNamespace
 
 import pytest
 
 from app.llm import LLMResponse
-from evals.calibration import comum, criar_fila, rodar_juiz
+from evals.calibration import comum, criar_fila, gravar_referencia, rodar_juiz
 from evals.calibration.concordancia import concordancia, custo_e_latencia, kappa, matriz, secao, taxas_binarias
 from evals.calibration.selecionar import dividir, um_por_conversa
 from evals.judges import Juiz
@@ -52,19 +53,27 @@ def test_secao_do_relatorio():
     linhas.append({"trace_id": "t3", "persona": "p", "valor": None, "raciocinio": None, "erro": "VereditoInvalido"})
     humanos = {f"t{i}": {"valor": v, "comentario": "obs"} for i, v in enumerate([1, 0, 0, 1])}
     texto = secao("fidelidade_aos_dados", "dev", linhas, humanos, url=lambda t: f"http://x/{t}")
-    assert "Pares comparados: 3 (na anotação humana: fiel=1, infiel=2)" in texto
+    assert "Pares comparados: 3 (na referência: fiel=1, infiel=2)" in texto
     assert "Vereditos com erro, sem nota: 1" in texto and "Discordâncias: 1" in texto
     assert "http://x/t2" in texto and "http://x/t0" not in texto
     assert "| infiel | 1 | 1 |" in texto
 
 
-def test_humanos_fica_com_a_anotacao_mais_recente(monkeypatch):
+def test_referencia_fica_com_a_anotacao_mais_recente(monkeypatch):
     def score(valor, quando):
         return SimpleNamespace(subject=SimpleNamespace(kind="trace", id="t1"), value=valor, comment=None, timestamp=quando)
     api = SimpleNamespace(scores=SimpleNamespace(get_many=lambda **_: SimpleNamespace(
         data=[score(True, 2), score(False, 1)], meta=SimpleNamespace(cursor=None))))
     monkeypatch.setattr(comum, "get_client", lambda: SimpleNamespace(api=api))
-    assert comum.ler_humanos("fidelidade_aos_dados", ["t1"])["t1"]["valor"] == 1
+    assert comum.ler_referencia("fidelidade_aos_dados", ["t1"])["t1"]["valor"] == 1
+
+
+def test_referencia_do_claude_cobre_a_selecao_e_nao_usa_nome_humano():
+    ref = json.loads(gravar_referencia.ARQUIVO.read_text())
+    scores = gravar_referencia.montar_scores(ref, {i["trace_id"] for i in comum.carregar_selecao()})
+    assert len(scores) == 90 and {s["name"] for s in scores} == {"referencia_claude_fidelidade", "referencia_claude_postura"}
+    with pytest.raises(SystemExit):
+        gravar_referencia.montar_scores(ref, {"outro"})
 
 
 TURNO = {"trace_id": "t1", "persona": "p", "barco": "B", "data_hoje": "2027-01-15", "mensagem": "oi", "resposta": "olá", "tool_calls": []}
